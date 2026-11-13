@@ -22,10 +22,10 @@ function HomePage() {
   const dailyGoal = useProgress((state) => state.dailyGoal);
   const displayName = useProgress((state) => state.displayName);
   const completed = useProgress((state) => state.completed);
-  const [greet, setGreet] = useState("Banjoür");
+  const [greet, setGreet] = useState("Baonjour");
 
   useEffect(() => {
-    setGreet(new Date().getHours() >= 18 ? "Bon souer" : "Banjoür");
+    setGreet(new Date().getHours() >= 18 ? "Bouanne Niet" : "Baonjour");
   }, []);
 
   const upcoming = nextIncomplete(completed);
@@ -50,8 +50,8 @@ function HomePage() {
             {named ? `, ${name}` : ""}
           </h1>
           <p className="mt-2 max-w-lg text-base font-semibold text-foam">
-            {greet === "Bon souer" ? "Good evening." : "Good day."} Short lessons you can finish in a
-            tutor group.
+            {greet === "Bouanne Niet" ? "Good night." : "Good day."} Short lessons you can finish in a
+            tutor group. The greeting uses the Language Commission’s spelling.
           </p>
         </div>
         <div className="h-1 bg-gold" />
@@ -66,7 +66,7 @@ function HomePage() {
             <p className="mt-1 text-sm font-semibold text-ink-soft">
               {upcoming
                 ? `${upcoming.unit.title} · ${upcoming.lesson.exercises.length} exercises · about ${minutesFor(upcoming.lesson.exercises.length)} min`
-                : "You have finished every sample lesson on this device."}
+                : "You have finished every lesson on this device."}
             </p>
           </div>
           <Link

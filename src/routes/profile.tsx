@@ -94,7 +94,7 @@ function ProfilePage() {
       <section className="panel p-5">
         <h2 className="font-display text-2xl font-semibold">Units</h2>
         <p className="mb-4 text-sm font-semibold text-ink-soft">
-          Useful on a projector: how far this device has got through the sample path.
+          Useful on a projector: how far this device has got through the path.
         </p>
         <ul className="flex flex-col gap-4">
           {units.map((unit, index) => {
@@ -158,10 +158,11 @@ function ProfilePage() {
       <section className="panel p-5">
         <h2 className="font-display text-2xl font-semibold">About these lessons</h2>
         <p className="mt-2 text-ink-soft">
-          Guernesiais is the Norman language of Guernsey, also called Guernsey French or Patois. The
-          trial uses short sample lessons so a class can try the activity. Words can be replaced with
-          texts approved for school. There is no account in this demo: stars, XP and the streak stay
-          in this browser.
+          Guernesiais is the Norman language of Guernsey, also called Guernsey French or Patois. Every
+          phrase in these lessons is copied from the Guernsey Language Commission’s published
+          translation list. They note that the language has no single agreed spelling, so the lessons
+          follow their usage rather than a homemade one. Words that are not on that list are not
+          taught. There is no account in this demo: stars, XP and the streak stay in this browser.
         </p>
         <p className="mt-3 text-sm font-semibold text-ink-soft">
           The listen button uses the device’s French voice as a placeholder. It is not a Guernesiais

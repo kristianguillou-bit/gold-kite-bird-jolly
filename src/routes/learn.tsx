@@ -25,10 +25,11 @@ function LearnPage() {
     <div className="flex flex-col gap-8">
       <header>
         <p className="text-xs font-extrabold tracking-widest text-sea uppercase">Lesson path</p>
-        <h1 className="mt-1 font-display text-4xl font-semibold md:text-5xl">Five units to trial</h1>
+        <h1 className="mt-1 font-display text-4xl font-semibold md:text-5xl">Five units</h1>
         <p className="mt-2 max-w-2xl text-ink-soft">
-          Every unit is open. Unit 1 is a full sample. The later units are shorter starter sets, ready
-          to expand with approved texts.
+          Every phrase is copied from the Guernsey Language Commission’s published translation list.
+          Later units are shorter, not less careful. Colours, and “what is your name”, are left out
+          until that list includes them.
         </p>
       </header>
 
@@ -43,8 +44,10 @@ function LearnPage() {
       ))}
 
       <p className="max-w-2xl text-sm font-semibold text-ink-soft">
-        Sample phrases are drawn from published Guernesiais word lists, including public Language
-        Commission materials. Parish spellings differ, and this set is ready to swap.
+        Every Guernesiais phrase is copied from the Guernsey Language Commission’s published translation
+        list. The Commission notes there is no single agreed spelling, so these lessons follow their
+        usage. The app name Banjoür is a working title. It is not their spelling of hello. That is
+        Baonjour.
       </p>
     </div>
   );
@@ -78,7 +81,7 @@ function UnitBlock({
                 unit.depth === "full" ? "bg-sea-soft text-sea-deep" : "bg-sand-deep text-ink-soft",
               )}
             >
-              {unit.depth === "full" ? "Full sample" : "Starter set"}
+              {unit.depth === "full" ? "Longer set" : "Shorter set"}
             </span>
           </div>
           <h2 className="font-display text-3xl font-semibold">{unit.title}</h2>

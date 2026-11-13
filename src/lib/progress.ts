@@ -51,11 +51,11 @@ const initial = {
 };
 
 export const LEVELS = [
-  { name: "Bianvnu", gloss: "Welcome" },
-  { name: "Pas trop mal", gloss: "Finding your feet" },
-  { name: "V'la qui vaout", gloss: "That's the way" },
+  { name: "Warro", gloss: "Hi" },
+  { name: "Baonjour", gloss: "Good day" },
+  { name: "À bétao", gloss: "See you soon" },
   { name: "Bian fait", gloss: "Well done" },
-  { name: "Maunifik", gloss: "Wonderful" },
+  { name: "Bouanne Chànce", gloss: "Good luck" },
 ] as const;
 
 const LEVEL_XP = [0, 50, 120, 220, 360];
