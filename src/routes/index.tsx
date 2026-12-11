@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
 import { Mark, SiteFrame } from "@/components/site/frame";
+import { WindowGlow } from "@/components/site/window-glow";
 import { disciplines, refusals, steps } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -24,47 +25,49 @@ function slug(title: string) {
 function Home() {
   return (
     <SiteFrame>
-      <section className="relative min-h-[92svh] overflow-hidden">
+      <section data-castle="" className="relative isolate flex h-svh min-h-[600px] items-center overflow-hidden">
         <img
           src="/images/castle-cornet-night.jpg"
           alt="Castle Cornet at night, St Peter Port, windows glowing gold across the harbour."
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
         />
-        <div className="absolute inset-0 bg-ink/45" />
-        <div className="relative flex min-h-[92svh] flex-col items-center justify-center px-5 py-20 text-center">
-          <Mark hero />
-          <p className="mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg text-bone">
-            <span>Automation</span>
-            <span aria-hidden="true">|</span>
-            <span>Data estates</span>
-            <span aria-hidden="true">|</span>
-            <span>Guernsey</span>
-          </p>
-          <Link to="/enquire" className={`${buttonVariants({ tone: "bone" })} mt-8`}>
-            Enquire
-          </Link>
+        <WindowGlow />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent" />
+        <div className="absolute inset-0 bg-ink/30 sm:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-16">
+          <div className="hero-stage max-w-xl [text-shadow:0_1px_14px_rgb(0_0_0/0.45)]">
+            <Mark hero />
+            <h1 className="mt-6 font-display text-4xl leading-none font-bold tracking-tight text-bone sm:text-6xl">
+              The work, carried.
+              <span className="mt-2 block text-bone/85">The record, kept.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-bone sm:text-lg">
+              Astral builds the systems that carry a firm’s work, and the estates that hold its
+              record. A small practice in St Peter Port.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link to="/enquire" className={buttonVariants({ tone: "bone" })}>
+                Enquire
+              </Link>
+              <Link to="/practice" className={buttonVariants({ tone: "line" })}>
+                The practice
+              </Link>
+            </div>
+          </div>
         </div>
-        <p className="absolute bottom-5 left-5 text-xs tracking-wide text-bone/80">
+        <p className="absolute bottom-6 left-6 text-xs tracking-wide text-bone/80">
           Castle Cornet · Gary Sarre
         </p>
       </section>
 
       <section className="mx-auto grid w-full max-w-6xl gap-16 px-6 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
         <div className="lg:col-span-7">
-          <h1 className="font-display text-4xl leading-none font-bold tracking-tight text-bone md:text-5xl">
-            The work, carried.
-            <span className="mt-2 block text-quiet">The record, kept.</span>
-          </h1>
-          <p className="mt-8 max-w-xl text-lg text-bone-dim">
+          <p className="max-w-xl text-lg text-bone-dim">
             Astral builds the systems that carry a firm’s work, and the estates that hold its
             record. We are a small practice in Guernsey. Clients come when the work is sensitive,
             and when a generic tool is not an answer.
           </p>
-          <div className="mt-10">
-            <Link to="/practice" className={buttonVariants({ tone: "line" })}>
-              The practice
-            </Link>
-          </div>
         </div>
         <ol className="flex flex-col lg:col-span-5">
           {disciplines.map((item) => (

@@ -5,7 +5,7 @@ import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as string, i as object, n as literal, o as union, r as number } from "../_libs/zod.mjs";
 import { n as clsx } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BJT9tBqB.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-D2mft34h.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -663,7 +663,7 @@ function NotFoundView() {
 		]
 	});
 }
-var styles_default = "/assets/styles-DoOHKGJi.css";
+var styles_default = "/assets/styles-JgnK4R17.css";
 var APP_NAME = "Astral";
 var Route$4 = createRootRoute({
 	head: () => ({
@@ -715,7 +715,7 @@ var Route$4 = createRootRoute({
 	}),
 	notFoundComponent: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFrame, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFoundView, {}) })
 });
-var $$splitComponentImporter$3 = () => import("./routes-Cz1keh7m.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-PhzNrg4A.mjs");
 var Route$3 = createFileRoute("/")({
 	head: () => ({ meta: [{ title: "Astral — AI automation and data, Guernsey" }, {
 		name: "description",
@@ -723,7 +723,7 @@ var Route$3 = createFileRoute("/")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./enquire-D4DADwr6.mjs");
+var $$splitComponentImporter$2 = () => import("./enquire-48SKHfb_.mjs");
 var Route$2 = createFileRoute("/enquire")({
 	head: () => ({ meta: [{ title: "Enquire — Astral" }, {
 		name: "description",
@@ -731,7 +731,7 @@ var Route$2 = createFileRoute("/enquire")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./guernsey-DUB4wMxF.mjs");
+var $$splitComponentImporter$1 = () => import("./guernsey-CBcDkPJX.mjs");
 var Route$1 = createFileRoute("/guernsey")({
 	head: () => ({ meta: [{ title: "Guernsey — Astral" }, {
 		name: "description",
@@ -739,7 +739,7 @@ var Route$1 = createFileRoute("/guernsey")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./practice-BDVSayA_.mjs");
+var $$splitComponentImporter = () => import("./practice-DsS1x2Zr.mjs");
 var Route = createFileRoute("/practice")({
 	head: () => ({ meta: [{ title: "The practice — Astral" }, {
 		name: "description",
