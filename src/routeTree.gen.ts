@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AstralRouteImport } from './routes/astral'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
@@ -17,6 +18,11 @@ import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AstralRoute = AstralRouteImport.update({
+  id: '/astral',
+  path: '/astral',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnRoute = LearnRouteImport.update({
@@ -37,12 +43,14 @@ const LessonLessonIdRoute = LessonLessonIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/astral': typeof AstralRoute
   '/learn': typeof LearnRoute
   '/profile': typeof ProfileRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/astral': typeof AstralRoute
   '/learn': typeof LearnRoute
   '/profile': typeof ProfileRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/astral': typeof AstralRoute
   '/learn': typeof LearnRoute
   '/profile': typeof ProfileRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/learn' | '/profile' | '/lesson/$lessonId'
+  fullPaths: '/' | '/astral' | '/learn' | '/profile' | '/lesson/$lessonId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/learn' | '/profile' | '/lesson/$lessonId'
-  id: '__root__' | '/' | '/learn' | '/profile' | '/lesson/$lessonId'
+  to: '/' | '/astral' | '/learn' | '/profile' | '/lesson/$lessonId'
+  id: '__root__' | '/' | '/astral' | '/learn' | '/profile' | '/lesson/$lessonId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AstralRoute: typeof AstralRoute
   LearnRoute: typeof LearnRoute
   ProfileRoute: typeof ProfileRoute
   LessonLessonIdRoute: typeof LessonLessonIdRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/astral': {
+      id: '/astral'
+      path: '/astral'
+      fullPath: '/astral'
+      preLoaderRoute: typeof AstralRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AstralRoute: AstralRoute,
   LearnRoute: LearnRoute,
   ProfileRoute: ProfileRoute,
   LessonLessonIdRoute: LessonLessonIdRoute,

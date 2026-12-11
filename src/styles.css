@@ -20,6 +20,14 @@
 
   --color-coral: #9e3d32;
   --color-coral-soft: #f8e8e4;
+
+  --color-void: #070708;
+  --color-ivory: #f4efe4;
+  --color-ivory-dim: #a39e93;
+  --color-copper: #c9854a;
+
+  --font-astral-serif: "Instrument Serif", "Iowan Old Style", Palatino, serif;
+  --font-astral-sans: "Outfit", "Avenir Next", "Trebuchet MS", sans-serif;
 }
 
 @layer base {

@@ -53,6 +53,12 @@ function HomePage() {
             {greet === "Bouanne Niet" ? "Good night." : "Good day."} Short lessons you can finish in a
             tutor group. The greeting uses the Language Commission’s spelling.
           </p>
+          <Link
+            to="/astral"
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-extrabold text-foam underline decoration-gold underline-offset-4"
+          >
+            Astral studio, a separate page
+          </Link>
         </div>
         <div className="h-1 bg-gold" />
         <div className="flex flex-col gap-4 p-5 md:flex-row md:items-end md:justify-between md:p-6">

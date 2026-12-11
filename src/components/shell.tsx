@@ -23,6 +23,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const streak = useProgress((state) => state.streak);
   const lastPracticeDate = useProgress((state) => state.lastPracticeDate);
   const lesson = path.startsWith("/lesson");
+  const studio = path === "/astral" || path.startsWith("/astral/");
   const days = shownStreak(streak, lastPracticeDate, hydrated);
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  if (lesson) return <>{children}</>;
+  if (lesson || studio) return <>{children}</>;
 
   return (
     <div className="min-h-dvh bg-sand text-ink">
