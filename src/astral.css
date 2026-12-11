@@ -1,0 +1,902 @@
+html.astral-on,
+html.astral-on body {
+  background: var(--color-void);
+  color: var(--color-ivory);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+.astral {
+  isolation: isolate;
+  min-height: 100dvh;
+  background: transparent;
+  color: var(--color-ivory);
+  font-family: var(--font-astral-sans);
+  font-weight: 300;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+.astral h1,
+.astral h2,
+.astral h3,
+.astral .astral-lead,
+.astral .astral-tagline,
+.astral .astral-body,
+.astral .astral-cine-word,
+.astral .astral-logo,
+.astral-field input,
+.astral-field textarea {
+  font-family: var(--font-astral-serif);
+  font-weight: 400;
+}
+
+.astral h1,
+.astral h2,
+.astral h3 {
+  color: var(--color-ivory);
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.astral p {
+  text-wrap: pretty;
+}
+
+.astral a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.astral button,
+.astral a,
+.astral summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.astral :focus-visible {
+  outline-color: var(--color-copper);
+}
+
+.astral ::selection {
+  background: var(--color-copper);
+  color: var(--color-void);
+}
+
+.astral-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 22%, var(--color-ivory) 50%, transparent 50%),
+    radial-gradient(1px 1px at 28% 68%, var(--color-ivory) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 70% 30%, var(--color-copper) 50%, transparent 50%),
+    radial-gradient(1px 1px at 82% 74%, var(--color-ivory) 50%, transparent 50%),
+    radial-gradient(1px 1px at 48% 46%, var(--color-ivory) 50%, transparent 50%),
+    var(--color-void);
+}
+
+.astral-ui {
+  position: relative;
+  z-index: 1;
+}
+
+.astral-skip {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  background: var(--color-ivory);
+  color: var(--color-void);
+  padding: 0.5rem 1rem;
+  transform: translateY(-150%);
+}
+
+.astral-skip:focus {
+  transform: none;
+}
+
+.astral-section,
+.astral-cine {
+  scroll-margin-top: 5.5rem;
+}
+
+.astral-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.astral-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.25rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-void) 72%, transparent), transparent);
+  pointer-events: none;
+}
+
+.astral-top.is-scrolled::before {
+  background: color-mix(in srgb, var(--color-void) 96%, transparent);
+  inset: 0;
+}
+
+.astral-nav,
+.astral-menu-panel,
+.astral-lessons,
+.astral-foot-links a,
+.astral-k,
+.astral-btn,
+.astral-cue,
+.astral-text-btn {
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.astral-nav {
+  display: none;
+  justify-self: start;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.astral-nav a,
+.astral-lessons,
+.astral-menu-panel a,
+.astral-foot-links a,
+.astral-text-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--color-ivory);
+}
+
+.astral-lessons {
+  justify-self: end;
+}
+
+.astral-logo {
+  justify-self: center;
+  text-align: center;
+  color: var(--color-ivory);
+  font-size: 1.35rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.astral-logo small {
+  display: block;
+  margin-top: 0.35rem;
+  margin-left: 0.22em;
+  font-family: var(--font-astral-sans);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.46em;
+}
+
+.astral-menu summary {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  list-style: none;
+  color: var(--color-ivory);
+}
+
+.astral-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.astral-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0.5rem;
+  display: flex;
+  min-width: 14rem;
+  flex-direction: column;
+  padding: 0.35rem;
+  background: color-mix(in srgb, var(--color-void) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 28%, transparent);
+}
+
+.astral-k {
+  color: var(--color-ivory-dim);
+}
+
+.astral-hero {
+  position: relative;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 6.5rem 1.25rem 5.5rem;
+  text-align: center;
+}
+
+.astral-hero-eclipse {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(92vw, 38rem);
+  transform: translate(-50%, -50%) scale(calc(1 + var(--hp, 0) * 0.08));
+  opacity: calc(1 - var(--hp, 0) * 0.85);
+  pointer-events: none;
+}
+
+.astral-eclipse {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.astral-hero-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    color-mix(in srgb, var(--color-void) 28%, transparent) 46%,
+    color-mix(in srgb, var(--color-void) 72%, transparent) 78%
+  );
+  pointer-events: none;
+}
+
+.astral-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(46rem, 100%);
+  opacity: calc(1 - var(--hp, 0));
+  transform: translateY(calc(var(--hp, 0) * -1.25rem));
+}
+
+.astral-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2rem -8vw;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-void) 82%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.astral-hero h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(2.35rem, 8.2vw, 7rem);
+}
+
+.astral-line {
+  display: block;
+  white-space: nowrap;
+}
+
+em.astral-line {
+  color: var(--color-copper);
+  font-style: italic;
+}
+
+.astral-split {
+  display: inline-block;
+  overflow: hidden;
+  padding-right: 0.04em;
+  vertical-align: bottom;
+}
+
+.astral-hero-sub {
+  max-width: 28rem;
+  margin: 1.25rem auto 0;
+  color: var(--color-ivory);
+  font-size: 1.05rem;
+}
+
+.astral-hero-cta {
+  margin-top: 1.75rem;
+}
+
+.astral-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--color-ivory);
+  background: transparent;
+  color: var(--color-ivory);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.astral-btn:hover {
+  background: var(--color-ivory);
+  color: var(--color-void);
+}
+
+.astral-cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-ivory-dim);
+  opacity: calc(1 - var(--hp, 0));
+  transform: translateX(-50%);
+}
+
+.astral-cue i {
+  display: block;
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(var(--color-ivory), transparent);
+}
+
+.astral-section {
+  padding: 6rem 1.25rem;
+}
+
+.astral-wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.astral-narrow {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.astral-lead {
+  margin-top: 1rem;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.28;
+}
+
+.astral-sec-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.astral-sec-h h2,
+.astral-narrow h2,
+.astral-contact h2 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+}
+
+.astral-cine {
+  height: 180vh;
+}
+
+.astral-cine-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100dvh;
+  place-items: center;
+  padding: 6rem 1.25rem 4rem;
+  text-align: center;
+}
+
+.astral-cine-pin > * {
+  grid-area: 1 / 1;
+}
+
+.astral-cine-ring {
+  width: min(78vw, 30rem);
+}
+
+.astral-cine-ring circle {
+  fill: none;
+  stroke: var(--color-ivory);
+  stroke-width: 0.35;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--cp, 0));
+}
+
+.astral-cine-word {
+  font-size: clamp(3.4rem, 14vw, 8.25rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: calc(0.45 + var(--cp, 0) * 0.55);
+  transform: scale(calc(0.9 + var(--cp, 0) * 0.1));
+}
+
+.astral-cine-copy {
+  align-self: end;
+  max-width: 26rem;
+  margin-bottom: 6vh;
+  opacity: var(--cp, 0);
+}
+
+.astral-cine-copy p + p {
+  margin-top: 0.75rem;
+  font-family: var(--font-astral-serif);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  line-height: 1.3;
+}
+
+.astral-hint {
+  margin-top: 1.25rem;
+  color: var(--color-ivory-dim);
+}
+
+.astral-hint-coarse {
+  display: none;
+}
+
+.astral-orbit {
+  position: relative;
+  width: min(100%, 36rem);
+  aspect-ratio: 1;
+  margin: 1.5rem auto 0;
+}
+
+.astral-orbit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.astral-orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5.5rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.astral-body {
+  position: absolute;
+  z-index: 1;
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-void) 55%, transparent);
+  color: var(--color-ivory);
+  font-size: 1.35rem;
+  transform: translate(-50%, -50%);
+}
+
+.astral-body[data-place="lumen"] {
+  top: 16%;
+  left: 50%;
+}
+
+.astral-body[data-place="vesper"] {
+  top: 74%;
+  left: 78%;
+}
+
+.astral-body[data-place="keel"] {
+  top: 74%;
+  left: 22%;
+}
+
+.astral-body[aria-pressed="true"] {
+  border-color: var(--color-copper);
+  color: var(--color-copper);
+}
+
+.astral-fiche {
+  max-width: 38rem;
+  min-height: 9rem;
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
+.astral-fiche h3 {
+  margin-top: 0.35rem;
+  font-size: 2.4rem;
+}
+
+.astral-fiche p + p,
+.astral-cards p + p {
+  margin-top: 0.75rem;
+  color: var(--color-ivory-dim);
+}
+
+.astral-text-btn {
+  margin-top: 0.75rem;
+  background: transparent;
+  color: var(--color-copper);
+}
+
+.astral-cards {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.astral-cards h3 {
+  margin-top: 0.4rem;
+  font-size: 2rem;
+}
+
+.astral-figures {
+  display: grid;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1rem;
+}
+
+.astral-figures strong {
+  display: block;
+  font-family: var(--font-astral-serif);
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.astral-principles {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.astral-principles h3 {
+  margin: 0.6rem 0;
+  font-size: 2rem;
+}
+
+.astral-principles p {
+  color: var(--color-ivory-dim);
+}
+
+.astral-prose {
+  margin: 1.25rem 0 1.75rem;
+  color: var(--color-ivory);
+  font-size: 1.125rem;
+}
+
+.astral-contact {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.astral-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.astral-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--color-ivory-dim);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.astral-field input,
+.astral-field textarea {
+  padding: 0.65rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ivory) 35%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ivory);
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.astral-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.astral-field input::placeholder,
+.astral-field textarea::placeholder {
+  color: color-mix(in srgb, var(--color-ivory-dim) 70%, transparent);
+}
+
+.astral-alert,
+.astral-status {
+  min-height: 1.5rem;
+}
+
+.astral-alert {
+  color: var(--color-copper);
+}
+
+.astral-status {
+  font-family: var(--font-astral-serif);
+  font-size: 1.2rem;
+}
+
+.astral-footer {
+  padding: 2rem 1.25rem 3rem;
+  text-align: center;
+}
+
+.astral-footer-eclipse {
+  width: min(78vw, 22rem);
+  margin: 0 auto 1rem;
+}
+
+.astral-footer-logo {
+  display: inline-block;
+}
+
+.astral-tagline {
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.astral-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.astral-fine {
+  margin-top: 0.5rem;
+  color: var(--color-ivory-dim);
+  font-size: 0.875rem;
+}
+
+.astral-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--color-void);
+  color: var(--color-ivory);
+  transition: opacity 700ms ease;
+}
+
+.astral-intro .astral-eclipse {
+  width: min(78vw, 22rem);
+}
+
+.astral-intro.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.astral-intro-mark {
+  font-family: var(--font-astral-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+}
+
+.astral-star {
+  fill: var(--color-ivory);
+}
+
+.astral-limb {
+  fill: none;
+  stroke: var(--color-copper);
+  stroke-width: 1.25;
+}
+
+.astral-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: -0.675rem 0 0 -0.675rem;
+  border: 1px solid var(--color-ivory);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.astral-cursor::after {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border-radius: inherit;
+  background: var(--color-copper);
+}
+
+html.astral-fine .astral,
+html.astral-fine .astral a,
+html.astral-fine .astral button,
+html.astral-fine .astral summary {
+  cursor: none;
+}
+
+html.astral-fine .astral input,
+html.astral-fine .astral textarea {
+  cursor: text;
+}
+
+html.astral-fine .astral-cursor {
+  opacity: 1;
+}
+
+.astral.is-in .astral-split > span {
+  display: inline-block;
+  animation: astral-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+
+.astral.is-in .astral-hero-sub,
+.astral.is-in .astral-hero-cta {
+  animation: astral-fade 800ms ease both;
+}
+
+.astral.is-in .astral-hero-sub {
+  animation-delay: 560ms;
+}
+
+.astral.is-in .astral-hero-cta {
+  animation-delay: 700ms;
+}
+
+.astral-corona {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: astral-breathe 8s ease-in-out infinite;
+}
+
+.astral-star {
+  animation: astral-twinkle 3.6s ease-in-out infinite;
+}
+
+.astral-cue i {
+  animation: astral-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes astral-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes astral-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes astral-breathe {
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes astral-twinkle {
+  50% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes astral-cue {
+  50% {
+    opacity: 0.35;
+    transform: translateY(0.35rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .astral-nav {
+    display: flex;
+  }
+
+  .astral-menu {
+    display: none;
+  }
+
+  .astral-top {
+    padding-inline: 1.75rem;
+  }
+
+  .astral-cards,
+  .astral-principles,
+  .astral-figures,
+  .astral-contact {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .astral-contact {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+@media (hover: none) {
+  .astral-hint-fine {
+    display: none;
+  }
+
+  .astral-hint-coarse {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.astral-on {
+    scroll-behavior: auto;
+  }
+
+  .astral-intro {
+    display: none;
+  }
+
+  .astral.is-in .astral-split > span,
+  .astral.is-in .astral-hero-sub,
+  .astral.is-in .astral-hero-cta,
+  .astral-corona,
+  .astral-star,
+  .astral-cue i {
+    animation: none;
+  }
+
+  .astral-cine {
+    height: auto;
+  }
+
+  .astral-cine-pin {
+    position: relative;
+    height: auto;
+    min-height: 70dvh;
+  }
+
+  .astral-cine-word {
+    opacity: 1;
+    transform: none;
+  }
+
+  .astral-cine-copy {
+    opacity: 1;
+  }
+
+  .astral-cine-ring circle {
+    stroke-dashoffset: 0;
+  }
+}
