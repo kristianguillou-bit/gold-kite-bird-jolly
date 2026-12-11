@@ -10,63 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as LearnRouteImport } from './routes/learn'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
+import { Route as EnquireRouteImport } from './routes/enquire'
+import { Route as GuernseyRouteImport } from './routes/guernsey'
+import { Route as PracticeRouteImport } from './routes/practice'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LearnRoute = LearnRouteImport.update({
-  id: '/learn',
-  path: '/learn',
+const EnquireRoute = EnquireRouteImport.update({
+  id: '/enquire',
+  path: '/enquire',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
+const GuernseyRoute = GuernseyRouteImport.update({
+  id: '/guernsey',
+  path: '/guernsey',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LessonLessonIdRoute = LessonLessonIdRouteImport.update({
-  id: '/lesson/$lessonId',
-  path: '/lesson/$lessonId',
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/learn': typeof LearnRoute
-  '/profile': typeof ProfileRoute
-  '/lesson/$lessonId': typeof LessonLessonIdRoute
+  '/enquire': typeof EnquireRoute
+  '/guernsey': typeof GuernseyRoute
+  '/practice': typeof PracticeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/learn': typeof LearnRoute
-  '/profile': typeof ProfileRoute
-  '/lesson/$lessonId': typeof LessonLessonIdRoute
+  '/enquire': typeof EnquireRoute
+  '/guernsey': typeof GuernseyRoute
+  '/practice': typeof PracticeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/learn': typeof LearnRoute
-  '/profile': typeof ProfileRoute
-  '/lesson/$lessonId': typeof LessonLessonIdRoute
+  '/enquire': typeof EnquireRoute
+  '/guernsey': typeof GuernseyRoute
+  '/practice': typeof PracticeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/learn' | '/profile' | '/lesson/$lessonId'
+  fullPaths: '/' | '/enquire' | '/guernsey' | '/practice'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/learn' | '/profile' | '/lesson/$lessonId'
-  id: '__root__' | '/' | '/learn' | '/profile' | '/lesson/$lessonId'
+  to: '/' | '/enquire' | '/guernsey' | '/practice'
+  id: '__root__' | '/' | '/enquire' | '/guernsey' | '/practice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  LearnRoute: typeof LearnRoute
-  ProfileRoute: typeof ProfileRoute
-  LessonLessonIdRoute: typeof LessonLessonIdRoute
+  EnquireRoute: typeof EnquireRoute
+  GuernseyRoute: typeof GuernseyRoute
+  PracticeRoute: typeof PracticeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,25 +78,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/learn': {
-      id: '/learn'
-      path: '/learn'
-      fullPath: '/learn'
-      preLoaderRoute: typeof LearnRouteImport
+    '/enquire': {
+      id: '/enquire'
+      path: '/enquire'
+      fullPath: '/enquire'
+      preLoaderRoute: typeof EnquireRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
+    '/guernsey': {
+      id: '/guernsey'
+      path: '/guernsey'
+      fullPath: '/guernsey'
+      preLoaderRoute: typeof GuernseyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lesson/$lessonId': {
-      id: '/lesson/$lessonId'
-      path: '/lesson/$lessonId'
-      fullPath: '/lesson/$lessonId'
-      preLoaderRoute: typeof LessonLessonIdRouteImport
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -104,9 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  LearnRoute: LearnRoute,
-  ProfileRoute: ProfileRoute,
-  LessonLessonIdRoute: LessonLessonIdRoute,
+  EnquireRoute: EnquireRoute,
+  GuernseyRoute: GuernseyRoute,
+  PracticeRoute: PracticeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

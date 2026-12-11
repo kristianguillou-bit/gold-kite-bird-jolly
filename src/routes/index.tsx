@@ -1,173 +1,165 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import {
-  lessonCount,
-  minutesFor,
-  nextIncomplete,
-  units,
-} from "@/lib/curriculum";
-import { levelProgress, shownStreak, todayKey, useProgress } from "@/lib/progress";
+import { buttonVariants } from "@/components/ui/button";
+import { Mark, SiteFrame } from "@/components/site/frame";
+import { WindowGlow } from "@/components/site/window-glow";
+import { disciplines, refusals, steps } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Banjoür — Home" }] }),
-  component: HomePage,
+  head: () => ({
+    meta: [
+      { title: "Astral — AI automation and data, Guernsey" },
+      {
+        name: "description",
+        content:
+          "Astral is a private practice in St Peter Port for artificial intelligence, automation, and data. The work stays with the client.",
+      },
+    ],
+  }),
+  component: Home,
 });
 
-function HomePage() {
-  const hydrated = useProgress((state) => state.hydrated);
-  const xp = useProgress((state) => state.xp);
-  const streak = useProgress((state) => state.streak);
-  const last = useProgress((state) => state.lastPracticeDate);
-  const dailyXp = useProgress((state) => state.dailyXp);
-  const dailyGoal = useProgress((state) => state.dailyGoal);
-  const displayName = useProgress((state) => state.displayName);
-  const completed = useProgress((state) => state.completed);
-  const [greet, setGreet] = useState("Baonjour");
-
-  useEffect(() => {
-    setGreet(new Date().getHours() >= 18 ? "Bouanne Niet" : "Baonjour");
-  }, []);
-
-  const upcoming = nextIncomplete(completed);
-  const total = lessonCount();
-  const doneCount = units.reduce(
-    (sum, unit) => sum + unit.lessons.filter((lesson) => completed[lesson.id]).length,
-    0,
-  );
-  const days = shownStreak(streak, last, hydrated);
-  const today = hydrated ? (dailyXp[todayKey()] ?? 0) : 0;
-  const level = levelProgress(hydrated ? xp : 0);
-  const name = displayName.trim();
-  const named = name.length > 0 && name !== "Learner";
-
-  return (
-    <div className="flex flex-col gap-4">
-      <section className="panel overflow-hidden">
-        <div className="bg-sea px-5 py-6 text-foam md:px-8 md:py-8">
-          <p className="text-sm font-extrabold tracking-wide">Guernesiais for Guernsey schools</p>
-          <h1 className="mt-2 font-display text-5xl font-semibold tracking-tight md:text-6xl">
-            {greet}
-            {named ? `, ${name}` : ""}
-          </h1>
-          <p className="mt-2 max-w-lg text-base font-semibold text-foam">
-            {greet === "Bouanne Niet" ? "Good night." : "Good day."} Short lessons you can finish in a
-            tutor group. The greeting uses the Language Commission’s spelling.
-          </p>
-        </div>
-        <div className="h-1 bg-gold" />
-        <div className="flex flex-col gap-4 p-5 md:flex-row md:items-end md:justify-between md:p-6">
-          <div className="min-w-0">
-            <p className="text-xs font-extrabold tracking-widest text-sea uppercase">
-              {upcoming ? "Up next" : "Path complete"}
-            </p>
-            <h2 className="mt-1 font-display text-3xl font-semibold">
-              {upcoming ? upcoming.lesson.title : "Practise any lesson again"}
-            </h2>
-            <p className="mt-1 text-sm font-semibold text-ink-soft">
-              {upcoming
-                ? `${upcoming.unit.title} · ${upcoming.lesson.exercises.length} exercises · about ${minutesFor(upcoming.lesson.exercises.length)} min`
-                : "You have finished every lesson on this device."}
-            </p>
-          </div>
-          <Link
-            to="/lesson/$lessonId"
-            params={{ lessonId: upcoming?.lesson.id ?? "hello" }}
-            className="press grid min-h-14 shrink-0 place-items-center rounded-2xl bg-sea px-6 text-lg font-extrabold text-foam md:min-w-52"
-          >
-            {doneCount === 0 ? "Start lesson" : upcoming ? "Continue" : "Practise again"}
-          </Link>
-        </div>
-      </section>
-
-      <div className="grid gap-3 sm:grid-cols-3">
-        <article className="panel flex items-center gap-3 p-4">
-          <Ring value={today} max={dailyGoal} />
-          <div>
-            <p className="text-xs font-extrabold tracking-widest text-ink-soft uppercase">Today</p>
-            <p className="font-display text-2xl font-semibold tabular-nums">
-              {today}
-              <span className="text-base text-ink-soft">/{dailyGoal}</span>
-            </p>
-            <p className="text-sm font-semibold text-ink-soft">XP towards the daily goal</p>
-          </div>
-        </article>
-        <article className="panel p-4">
-          <p className="text-xs font-extrabold tracking-widest text-ink-soft uppercase">Streak</p>
-          <p className="font-display text-2xl font-semibold tabular-nums">
-            {days} {days === 1 ? "day" : "days"}
-          </p>
-          <p className="text-sm font-semibold text-ink-soft">
-            {days === 0 ? "Finish a lesson to start one." : "Come back tomorrow to keep it."}
-          </p>
-        </article>
-        <article className="panel p-4">
-          <p className="text-xs font-extrabold tracking-widest text-ink-soft uppercase">
-            Level {level.index + 1}
-          </p>
-          <p className="font-display text-2xl font-semibold">{level.level.name}</p>
-          <p className="text-sm font-semibold text-ink-soft">{level.level.gloss}</p>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand-deep">
-            <div className="h-full rounded-full bg-sea" style={{ width: `${Math.round(level.into * 100)}%` }} />
-          </div>
-        </article>
-      </div>
-
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-3xl font-semibold">The path</h2>
-            <p className="text-sm font-semibold text-ink-soft">
-              {doneCount} of {total} lessons finished on this device
-            </p>
-          </div>
-          <Link to="/learn" className="text-sm font-extrabold text-sea">
-            Open the path
-          </Link>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {units.map((unit, index) => {
-            const finished = unit.lessons.filter((lesson) => completed[lesson.id]).length;
-            return (
-              <Link
-                key={unit.id}
-                to="/learn"
-                hash={unit.id}
-                className="panel flex flex-col gap-2 p-4"
-              >
-                <p className="text-xs font-extrabold tracking-widest text-sea uppercase">
-                  Unit {index + 1}
-                </p>
-                <p className="font-display text-xl font-semibold leading-tight">{unit.title}</p>
-                <p className="mt-auto text-sm font-bold text-ink-soft tabular-nums">
-                  {finished}/{unit.lessons.length}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-    </div>
-  );
+function slug(title: string) {
+  return title.toLowerCase().replaceAll(" ", "-");
 }
 
-function Ring({ value, max }: { value: number; max: number }) {
-  const radius = 28;
-  const circ = 2 * Math.PI * radius;
-  const progress = Math.min(1, max === 0 ? 0 : value / max);
+function Home() {
   return (
-    <svg viewBox="0 0 72 72" className="h-20 w-20 shrink-0" aria-hidden="true">
-      <circle cx="36" cy="36" r={radius} fill="none" stroke="var(--color-sand-deep)" strokeWidth="8" />
-      <circle
-        cx="36"
-        cy="36"
-        r={radius}
-        fill="none"
-        stroke="var(--color-sea)"
-        strokeWidth="8"
-        strokeLinecap="round"
-        strokeDasharray={`${circ * progress} ${circ}`}
-        transform="rotate(-90 36 36)"
-      />
-    </svg>
+    <SiteFrame>
+      <section data-castle="" className="relative isolate flex h-svh min-h-[600px] items-center overflow-hidden">
+        <img
+          src="/images/castle-cornet-night.jpg"
+          alt="Castle Cornet at dusk, St Peter Port, a pink sky and warm windows over the harbour."
+          className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+        />
+        <WindowGlow />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/65 via-ink/25 to-transparent" />
+        <div className="absolute inset-0 bg-ink/20 sm:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-16">
+          <div className="hero-stage max-w-xl [text-shadow:0_1px_14px_rgb(0_0_0/0.45)]">
+            <Mark hero />
+            <h1 className="mt-6 font-display text-4xl leading-none font-bold tracking-tight text-bone sm:text-6xl">
+              The work, carried.
+              <span className="mt-2 block text-bone/85">The record, kept.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-bone sm:text-lg">
+              Astral builds the systems that carry a firm’s work, and the estates that hold its
+              record. A small practice in St Peter Port.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link to="/enquire" className={buttonVariants({ tone: "bone" })}>
+                Enquire
+              </Link>
+              <Link to="/practice" className={buttonVariants({ tone: "line" })}>
+                The practice
+              </Link>
+            </div>
+          </div>
+        </div>
+        <p className="absolute bottom-6 left-6 text-xs tracking-wide text-bone/80">
+          Castle Cornet · Gary Sarre
+        </p>
+      </section>
+
+      <section className="mx-auto grid w-full max-w-6xl gap-16 px-6 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
+        <div className="lg:col-span-7">
+          <p className="max-w-xl text-lg text-bone-dim">
+            Astral builds the systems that carry a firm’s work, and the estates that hold its
+            record. We are a small practice in Guernsey. Clients come when the work is sensitive,
+            and when a generic tool is not an answer.
+          </p>
+        </div>
+        <ol className="flex flex-col lg:col-span-5">
+          {disciplines.map((item) => (
+            <li key={item.index} className="border-t border-bone/15">
+              <Link
+                to="/practice"
+                hash={slug(item.title)}
+                className="group flex items-baseline gap-6 py-5"
+              >
+                <span className="text-sm text-bronze tabular-nums">{item.index}</span>
+                <span>
+                  <span className="block font-display text-3xl leading-none transition-colors duration-200 group-hover:text-bone-dim">
+                    {item.title}
+                  </span>
+                  <span className="mt-2 block text-sm text-quiet">{item.lede}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-bone text-ink">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 lg:py-28">
+          <p className="text-sm uppercase tracking-label text-quiet-ink">What we refuse</p>
+          <h2 className="mt-4 max-w-xl font-display text-4xl leading-none md:text-5xl">
+            Restraint is the practice.
+          </h2>
+          <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {refusals.map((item) => (
+              <li key={item.title} className="border-t border-ink/15 pt-5">
+                <h3 className="font-display text-2xl">{item.title}</h3>
+                <p className="mt-3 text-quiet-ink">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 py-20 lg:py-28">
+        <p className="text-sm uppercase tracking-label text-bronze">An engagement</p>
+        <h2 className="mt-4 max-w-xl font-display text-4xl leading-none md:text-5xl">
+          How the work opens.
+        </h2>
+        <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step) => (
+            <li key={step.index} className="border-t border-bone/15 pt-5">
+              <p className="text-sm text-bronze tabular-nums">{step.index}</p>
+              <h3 className="mt-4 font-display text-2xl">{step.title}</h3>
+              <p className="mt-3 text-sm text-quiet">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-t border-bone/15">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 lg:grid-cols-12 lg:py-28">
+          <blockquote className="font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl lg:col-span-7">
+            “The island is not a backdrop.”
+          </blockquote>
+          <div className="lg:col-span-5">
+            <p className="text-bone-dim">
+              Guernsey has its own parliament and its own data-protection law. The European
+              Commission has found that law adequate, and said so again in 2024. Firms that already
+              keep wealth, funds, and insurance here can keep their intelligence work here as well.
+            </p>
+            <Link
+              to="/guernsey"
+              className="mt-8 inline-flex min-h-11 items-center text-sm uppercase tracking-label text-bone underline decoration-bronze underline-offset-4"
+            >
+              Guernsey
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-bone/15">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-20 sm:flex-row sm:items-end sm:justify-between lg:py-28">
+          <div>
+            <p className="text-sm uppercase tracking-label text-bronze">Begin</p>
+            <h2 className="mt-4 font-display text-4xl leading-none md:text-5xl">
+              A note is enough.
+            </h2>
+            <p className="mt-4 max-w-md text-quiet">
+              Tell us the work and the boundary. A principal replies from St Peter Port.
+            </p>
+          </div>
+          <Link to="/enquire" className={buttonVariants({ tone: "bone" })}>
+            Write to the practice
+          </Link>
+        </div>
+      </section>
+    </SiteFrame>
   );
 }

@@ -1,37 +1,78 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Tyllon;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("/fonts/Tyllon-Regular.woff2") format("woff2"),
+    url("/fonts/Tyllon-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "League Spartan";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/spartan-700.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/outfit-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/outfit-500.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/outfit-600.ttf") format("truetype");
+}
+
 @theme {
-  --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-  --font-sans: "Nunito", "Avenir Next", "Trebuchet MS", sans-serif;
+  --font-display: "League Spartan", "Avenir Next", system-ui, sans-serif;
+  --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
 
-  --color-sand: #f6f1e6;
-  --color-sand-deep: #e7decc;
-  --color-foam: #fffdf8;
-  --color-ink: #1c2c33;
-  --color-ink-soft: #3e5158;
-  --color-line: #e3d9c6;
+  --color-ink: #0e0e0e;
+  --color-ink-raise: #171717;
+  --color-bone: #f4f1ea;
+  --color-bone-dim: #e6e1d6;
+  --color-quiet: #b7b3aa;
+  --color-quiet-ink: #5c584f;
+  --color-bronze: #e0b23c;
+  --color-bronze-deep: #6e5410;
+  --color-gold-hot: #f0c65a;
 
-  --color-sea: #1a6d78;
-  --color-sea-deep: #0f3e46;
-  --color-sea-soft: #e5f3f1;
-
-  --color-gold: #9a7014;
-  --color-gold-soft: #f8edd4;
-
-  --color-coral: #9e3d32;
-  --color-coral-soft: #f8e8e4;
+  --radius-btn: 0.7rem;
+  --tracking-label: 0.18em;
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+    background: var(--color-ink);
   }
 
   body {
-    background: var(--color-sand);
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-bone);
     font-family: var(--font-sans);
+    font-weight: 400;
     line-height: 1.5;
     text-wrap: pretty;
   }
@@ -40,6 +81,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -49,32 +92,21 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sea);
+    outline: 2px solid var(--color-bronze);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-sea-soft);
+    background: var(--color-bronze);
+    color: var(--color-ink);
   }
 }
 
-.panel {
-  border-radius: 1.5rem;
-  border: 1px solid var(--color-line);
-  background: var(--color-foam);
-  box-shadow: 0 14px 34px -22px rgb(28 44 51 / 0.45);
+.stationery {
+  color-scheme: light;
 }
 
-.lesson-shell {
-  height: 100vh;
-  height: 100dvh;
-}
-
-.tabbar {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-}
-
-@keyframes rise {
+@keyframes page-enter {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -85,49 +117,94 @@
   }
 }
 
-.rise {
-  animation: rise 220ms ease-out;
+.page-enter {
+  animation: page-enter 400ms ease-out;
 }
 
-@keyframes nugde {
+.mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.mark-hero {
+  align-items: flex-start;
+}
+
+.mark-logo {
+  display: block;
+  background-color: var(--color-bronze);
+  -webkit-mask: url("/images/astral-mark.png") left center / contain no-repeat;
+  mask: url("/images/astral-mark.png") left center / contain no-repeat;
+}
+
+.mark-nav .mark-logo {
+  width: 9.75rem;
+  aspect-ratio: 1646 / 199;
+}
+
+.mark-hero .mark-logo {
+  width: min(100%, 28rem);
+  aspect-ratio: 1646 / 199;
+}
+
+.hero-stage .mark-logo {
+  width: min(100%, 26rem);
+}
+
+.mark-sub {
+  margin-top: 0.35rem;
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.mark-hero .mark-sub {
+  margin-top: 0.55rem;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  letter-spacing: 0.12em;
+}
+
+.stationery .mark-sub {
+  color: var(--color-ink);
+}
+
+@keyframes window-breathe {
   0%,
   100% {
-    transform: translateX(0);
+    opacity: 0.28;
+    transform: translate(-50%, -50%) scale(0.78);
   }
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
-}
-
-.shake {
-  animation: nugde 280ms ease-in-out;
-}
-
-@keyframes speaking-pulse {
   50% {
-    transform: scale(1.05);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
   }
 }
 
-.speaking {
-  animation: speaking-pulse 0.9s ease-in-out infinite;
-}
-
-.press:active:not(:disabled) {
-  transform: translateY(1px);
+.window-glow {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 220, 140, 0.9) 0%,
+    rgba(255, 150, 40, 0.42) 26%,
+    rgba(220, 110, 20, 0) 70%
+  );
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  animation: window-breathe 3.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise,
-  .shake,
-  .speaking {
-    animation: none !important;
+  .page-enter {
+    animation: none;
   }
 
-  .press:active {
-    transform: none;
+  .window-glow {
+    animation: none;
+    opacity: 0.72;
   }
 }
