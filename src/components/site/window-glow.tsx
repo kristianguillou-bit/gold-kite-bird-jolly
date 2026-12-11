@@ -54,7 +54,8 @@ export function WindowGlow() {
           const red = pixels[index];
           const green = pixels[index + 1];
           const blue = pixels[index + 2];
-          if (!(red > 150 && red > green + 12 && green > blue - 8 && red + green > 280)) continue;
+          const lamp = red > 170 && blue < 100 && red > blue + 80 && green > 60 && green < red && red + green > 320;
+          if (!lamp) continue;
           const key = `${Math.floor(x / cell)}:${Math.floor(y / cell)}`;
           const current = buckets.get(key);
           if (!current) buckets.set(key, { x, y, heat: red, n: 1 });

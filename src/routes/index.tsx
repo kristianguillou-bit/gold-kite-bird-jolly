@@ -28,12 +28,12 @@ function Home() {
       <section data-castle="" className="relative isolate flex h-svh min-h-[600px] items-center overflow-hidden">
         <img
           src="/images/castle-cornet-night.jpg"
-          alt="Castle Cornet at night, St Peter Port, windows glowing gold across the harbour."
+          alt="Castle Cornet at dusk, St Peter Port, a pink sky and warm windows over the harbour."
           className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
         />
         <WindowGlow />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent" />
-        <div className="absolute inset-0 bg-ink/30 sm:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/65 via-ink/25 to-transparent" />
+        <div className="absolute inset-0 bg-ink/20 sm:hidden" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-6 pb-16">
           <div className="hero-stage max-w-xl [text-shadow:0_1px_14px_rgb(0_0_0/0.45)]">

@@ -1,7 +1,7 @@
 import { S as require_jsx_runtime, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { r as SiteFrame, s as islandFacts } from "./router-D2mft34h.mjs";
-import { n as buttonVariants } from "./button-BshdLwZq.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guernsey-CBcDkPJX.js
+import { r as SiteFrame, s as islandFacts } from "./router-Dnvdcl_e.mjs";
+import { n as buttonVariants } from "./button-CG4e2OD0.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/guernsey-B0iIyIxu.js
 var import_jsx_runtime = require_jsx_runtime();
 function Guernsey() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SiteFrame, { children: [

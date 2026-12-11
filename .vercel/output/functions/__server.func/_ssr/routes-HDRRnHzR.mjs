@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { S as require_jsx_runtime, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as disciplines, l as refusals, n as Mark, r as SiteFrame, u as steps } from "./router-D2mft34h.mjs";
-import { n as buttonVariants } from "./button-BshdLwZq.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-PhzNrg4A.js
+import { a as disciplines, l as refusals, n as Mark, r as SiteFrame, u as steps } from "./router-Dnvdcl_e.mjs";
+import { n as buttonVariants } from "./button-CG4e2OD0.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-HDRRnHzR.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var PHOTO = "/images/castle-cornet-night.jpg";
@@ -46,7 +46,7 @@ function WindowGlow() {
 				const red = pixels[index];
 				const green = pixels[index + 1];
 				const blue = pixels[index + 2];
-				if (!(red > 150 && red > green + 12 && green > blue - 8 && red + green > 280)) continue;
+				if (!(red > 170 && blue < 100 && red > blue + 80 && green > 60 && green < red && red + green > 320)) continue;
 				const key = `${Math.floor(x / cell)}:${Math.floor(y / cell)}`;
 				const current = buckets.get(key);
 				if (!current) buckets.set(key, {
@@ -112,12 +112,12 @@ function Home() {
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 					src: "/images/castle-cornet-night.jpg",
-					alt: "Castle Cornet at night, St Peter Port, windows glowing gold across the harbour.",
+					alt: "Castle Cornet at dusk, St Peter Port, a pink sky and warm windows over the harbour.",
 					className: "absolute inset-0 h-full w-full object-cover object-[68%_center]"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WindowGlow, {}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-ink/30 sm:hidden" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-r from-ink/65 via-ink/25 to-transparent" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-ink/20 sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "relative mx-auto w-full max-w-6xl px-6 pb-16",
