@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-LOWghpX_.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DMKnOBrR.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspace/src/routes/__root.tsx",
@@ -8,32 +8,32 @@ var tsrStartManifest = () => ({ routes: {
 			"/guernsey",
 			"/practice"
 		],
-		preloads: ["/assets/index-B9iHDw3Q.js"],
+		preloads: ["/assets/index-DV_KWZqb.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-B9iHDw3Q.js"
+			src: "/assets/index-DV_KWZqb.js"
 		} }]
 	},
 	"/": {
 		filePath: "/workspace/src/routes/index.tsx",
 		children: void 0,
-		preloads: ["/assets/routes-DopzxRW1.js", "/assets/button-BdRgAoyJ.js"]
+		preloads: ["/assets/routes-CR7kG-hV.js", "/assets/button-DftbQLGM.js"]
 	},
 	"/enquire": {
 		filePath: "/workspace/src/routes/enquire.tsx",
 		children: void 0,
-		preloads: ["/assets/enquire-BhAEiiDM.js", "/assets/button-BdRgAoyJ.js"]
+		preloads: ["/assets/enquire-Bb75votz.js", "/assets/button-DftbQLGM.js"]
 	},
 	"/guernsey": {
 		filePath: "/workspace/src/routes/guernsey.tsx",
 		children: void 0,
-		preloads: ["/assets/guernsey-aS1Z8Iob.js", "/assets/button-BdRgAoyJ.js"]
+		preloads: ["/assets/guernsey-C46kKtDO.js", "/assets/button-DftbQLGM.js"]
 	},
 	"/practice": {
 		filePath: "/workspace/src/routes/practice.tsx",
 		children: void 0,
-		preloads: ["/assets/practice-B8q2s9lj.js", "/assets/button-BdRgAoyJ.js"]
+		preloads: ["/assets/practice-C9pnCSle.js", "/assets/button-DftbQLGM.js"]
 	}
 } });
 //#endregion

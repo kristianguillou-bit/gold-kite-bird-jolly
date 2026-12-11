@@ -7,9 +7,7 @@ export function Mark({ hero = false }: { hero?: boolean }) {
   return (
     <span className={hero ? "mark mark-hero" : "mark mark-nav"}>
       <span className="sr-only">Astral. AI automation and data.</span>
-      <span className="mark-name" aria-hidden="true">
-        ASTRAL
-      </span>
+      <span className="mark-logo" aria-hidden="true" />
       <span className="mark-sub" aria-hidden="true">
         AI automation and data
       </span>

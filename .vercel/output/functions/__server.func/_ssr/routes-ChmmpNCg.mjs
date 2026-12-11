@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { S as require_jsx_runtime, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as disciplines, l as refusals, n as Mark, r as SiteFrame, u as steps } from "./router-Dnvdcl_e.mjs";
-import { n as buttonVariants } from "./button-CG4e2OD0.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-HDRRnHzR.js
+import { a as disciplines, l as refusals, n as Mark, r as SiteFrame, u as steps } from "./router-BWBoy5Sy.mjs";
+import { n as buttonVariants } from "./button-BD1riMj2.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-ChmmpNCg.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var PHOTO = "/images/castle-cornet-night.jpg";

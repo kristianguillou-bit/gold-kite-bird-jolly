@@ -5,7 +5,7 @@ import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as string, i as object, n as literal, o as union, r as number } from "../_libs/zod.mjs";
 import { n as clsx } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-Dnvdcl_e.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BWBoy5Sy.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -500,9 +500,8 @@ function Mark({ hero = false }) {
 				children: "Astral. AI automation and data."
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "mark-name",
-				"aria-hidden": "true",
-				children: "ASTRAL"
+				className: "mark-logo",
+				"aria-hidden": "true"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "mark-sub",
@@ -663,7 +662,7 @@ function NotFoundView() {
 		]
 	});
 }
-var styles_default = "/assets/styles-BzgPCj-y.css";
+var styles_default = "/assets/styles-D2OCLpBR.css";
 var APP_NAME = "Astral";
 var Route$4 = createRootRoute({
 	head: () => ({
@@ -715,7 +714,7 @@ var Route$4 = createRootRoute({
 	}),
 	notFoundComponent: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFrame, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFoundView, {}) })
 });
-var $$splitComponentImporter$3 = () => import("./routes-HDRRnHzR.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-ChmmpNCg.mjs");
 var Route$3 = createFileRoute("/")({
 	head: () => ({ meta: [{ title: "Astral — AI automation and data, Guernsey" }, {
 		name: "description",
@@ -723,7 +722,7 @@ var Route$3 = createFileRoute("/")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./enquire-Do2Lt2bn.mjs");
+var $$splitComponentImporter$2 = () => import("./enquire-DsW1gT1m.mjs");
 var Route$2 = createFileRoute("/enquire")({
 	head: () => ({ meta: [{ title: "Enquire — Astral" }, {
 		name: "description",
@@ -731,7 +730,7 @@ var Route$2 = createFileRoute("/enquire")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./guernsey-B0iIyIxu.mjs");
+var $$splitComponentImporter$1 = () => import("./guernsey-Cwl3K-ZU.mjs");
 var Route$1 = createFileRoute("/guernsey")({
 	head: () => ({ meta: [{ title: "Guernsey — Astral" }, {
 		name: "description",
@@ -739,7 +738,7 @@ var Route$1 = createFileRoute("/guernsey")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./practice-mWCbqPO_.mjs");
+var $$splitComponentImporter = () => import("./practice-BAFj380c.mjs");
 var Route = createFileRoute("/practice")({
 	head: () => ({ meta: [{ title: "The practice — Astral" }, {
 		name: "description",

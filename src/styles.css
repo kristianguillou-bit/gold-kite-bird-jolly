@@ -132,32 +132,29 @@
   align-items: flex-start;
 }
 
-.mark-name {
-  display: flex;
-  align-items: center;
-  color: var(--color-bronze);
-  font-family: Tyllon, "League Spartan", sans-serif;
-  font-weight: 400;
-  font-feature-settings: "dlig" 1, "liga" 1;
-  font-variant-ligatures: discretionary-ligatures;
-  letter-spacing: 0;
-  line-height: 0.85;
+.mark-logo {
+  display: block;
+  background-color: var(--color-bronze);
+  -webkit-mask: url("/images/astral-mark.png") left center / contain no-repeat;
+  mask: url("/images/astral-mark.png") left center / contain no-repeat;
 }
 
-.mark-nav .mark-name {
-  font-size: 1.85rem;
+.mark-nav .mark-logo {
+  width: 9.75rem;
+  aspect-ratio: 1646 / 199;
 }
 
-.mark-hero .mark-name {
-  font-size: clamp(4.2rem, 12vw, 8.5rem);
+.mark-hero .mark-logo {
+  width: min(100%, 28rem);
+  aspect-ratio: 1646 / 199;
 }
 
-.hero-stage .mark-name {
-  font-size: clamp(3.2rem, 7vw, 5.4rem);
+.hero-stage .mark-logo {
+  width: min(100%, 26rem);
 }
 
 .mark-sub {
-  margin-top: 0.12em;
+  margin-top: 0.35rem;
   color: var(--color-bone);
   font-family: var(--font-sans);
   font-size: 0.72rem;
@@ -166,9 +163,13 @@
 }
 
 .mark-hero .mark-sub {
-  margin-top: -0.35rem;
-  font-size: clamp(0.85rem, 2vw, 1.15rem);
+  margin-top: 0.55rem;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
   letter-spacing: 0.12em;
+}
+
+.stationery .mark-sub {
+  color: var(--color-ink);
 }
 
 @keyframes window-breathe {
