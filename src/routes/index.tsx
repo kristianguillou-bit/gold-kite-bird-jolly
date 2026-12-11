@@ -55,9 +55,9 @@ function HomePage() {
           </p>
           <Link
             to="/astral"
-            className="mt-4 inline-flex min-h-11 items-center text-sm font-extrabold text-foam underline decoration-gold underline-offset-4"
+            className="mt-5 inline-flex min-h-11 items-center rounded-full bg-foam px-5 text-sm font-extrabold text-sea-deep"
           >
-            Astral studio, a separate page
+            Open Astral
           </Link>
         </div>
         <div className="h-1 bg-gold" />

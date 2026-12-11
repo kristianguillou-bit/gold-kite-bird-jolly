@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CircleUser, Flame, House, Route, Sparkles } from "lucide-react";
+import { CircleUser, Flame, House, Route, Sparkles, Star } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { Wordmark } from "@/components/mark";
 import { shownStreak, useProgress } from "@/lib/progress";
@@ -9,6 +9,7 @@ const NAV = [
   { to: "/", label: "Home", icon: House },
   { to: "/learn", label: "Path", icon: Route },
   { to: "/profile", label: "Progress", icon: CircleUser },
+  { to: "/astral", label: "Astral", icon: Star },
 ] as const;
 
 function activePath(path: string, to: string) {
@@ -90,7 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-foam/95 backdrop-blur md:hidden"
         aria-label="Main"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-3">
+        <ul className="mx-auto grid max-w-lg grid-cols-4">
           {NAV.map((item) => {
             const on = activePath(path, item.to);
             const Icon = item.icon;
