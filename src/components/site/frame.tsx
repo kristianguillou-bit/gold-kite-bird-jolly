@@ -1,7 +1,21 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { nav, officeEmail, practiceName } from "@/lib/site";
+import { nav, officeEmail } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+export function Mark({ hero = false }: { hero?: boolean }) {
+  return (
+    <span className={hero ? "mark mark-hero" : "mark mark-nav"}>
+      <span className="sr-only">Astral. AI automation and data.</span>
+      <span className="mark-name" aria-hidden="true">
+        ASTRAL
+      </span>
+      <span className="mark-sub" aria-hidden="true">
+        AI automation and data
+      </span>
+    </span>
+  );
+}
 
 export function SiteFrame({
   tone = "ink",
@@ -69,14 +83,8 @@ function Header() {
         Skip to content
       </a>
       <div className="relative z-40 mx-auto flex min-h-20 w-full max-w-6xl items-center justify-between gap-6 px-6">
-        <Link to="/" aria-label="Astral home" className="group flex items-center gap-3">
-          <span aria-hidden="true" className="size-2 rotate-45 bg-bronze" />
-          <span>
-            <span className="block font-display text-2xl leading-none">{practiceName}</span>
-            <span className="mt-1 block text-xs uppercase tracking-label text-quiet">
-              St Peter Port
-            </span>
-          </span>
+        <Link to="/" aria-label="Astral home">
+          <Mark />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
@@ -85,10 +93,8 @@ function Header() {
               key={item.to}
               to={item.to}
               className={cn(
-                "text-sm uppercase tracking-label transition-colors duration-200",
-                pathname === item.to
-                  ? "text-bone underline decoration-bronze underline-offset-4"
-                  : "text-quiet hover:text-bone",
+                "inline-flex min-h-11 items-center text-sm font-medium tracking-wide transition-colors duration-200",
+                pathname === item.to ? "text-bronze" : "text-bone hover:text-bronze",
               )}
             >
               {item.label}
@@ -99,7 +105,7 @@ function Header() {
         <button
           ref={menuButton}
           type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm uppercase tracking-label text-bone md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium tracking-wide text-bone md:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
@@ -143,7 +149,7 @@ function Footer({ tone }: { tone: "ink" | "bone" }) {
     <footer className={cn("border-t", line)}>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-display text-3xl leading-none">{practiceName}</p>
+          <Mark />
           <p className={cn("mt-3 max-w-sm text-sm", quiet)}>
             A private practice for artificial intelligence, automation, and data.
           </p>

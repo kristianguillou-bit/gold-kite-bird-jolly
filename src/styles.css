@@ -1,18 +1,62 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Tyllon;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("/fonts/Tyllon-Regular.woff2") format("woff2"),
+    url("/fonts/Tyllon-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "League Spartan";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/spartan-700.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/outfit-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/outfit-500.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/outfit-600.ttf") format("truetype");
+}
+
 @theme {
-  --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-  --font-sans: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "League Spartan", "Avenir Next", system-ui, sans-serif;
+  --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
 
-  --color-ink: #0e0c0a;
-  --color-ink-raise: #171410;
-  --color-bone: #f3eee4;
-  --color-bone-dim: #ddd4c6;
-  --color-quiet: #a3988c;
-  --color-quiet-ink: #5e574e;
-  --color-bronze: #c4a36a;
-  --color-bronze-deep: #6b4a28;
+  --color-ink: #0e0e0e;
+  --color-ink-raise: #171717;
+  --color-bone: #f4f1ea;
+  --color-bone-dim: #e6e1d6;
+  --color-quiet: #b7b3aa;
+  --color-quiet-ink: #5c584f;
+  --color-bronze: #e0b23c;
+  --color-bronze-deep: #6e5410;
+  --color-gold-hot: #f0c65a;
 
+  --radius-btn: 0.7rem;
   --tracking-label: 0.18em;
 }
 
@@ -37,7 +81,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -74,6 +119,52 @@
 
 .page-enter {
   animation: page-enter 400ms ease-out;
+}
+
+.mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.mark-hero {
+  align-items: flex-start;
+}
+
+.mark-name {
+  display: flex;
+  align-items: center;
+  color: var(--color-bronze);
+  font-family: Tyllon, "League Spartan", sans-serif;
+  font-weight: 400;
+  font-feature-settings: "dlig" 1, "liga" 1;
+  font-variant-ligatures: discretionary-ligatures;
+  letter-spacing: 0;
+  line-height: 0.85;
+}
+
+.mark-nav .mark-name {
+  font-size: 1.85rem;
+}
+
+.mark-hero .mark-name {
+  font-size: clamp(4.2rem, 12vw, 8.5rem);
+}
+
+.mark-sub {
+  margin-top: 0.12em;
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.mark-hero .mark-sub {
+  margin-top: -0.35rem;
+  font-size: clamp(0.85rem, 2vw, 1.15rem);
+  letter-spacing: 0.12em;
 }
 
 @media (prefers-reduced-motion: reduce) {

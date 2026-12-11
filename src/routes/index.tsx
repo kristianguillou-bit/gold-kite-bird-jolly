@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
-import { SiteFrame } from "@/components/site/frame";
+import { Mark, SiteFrame } from "@/components/site/frame";
 import { disciplines, refusals, steps } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -26,10 +26,10 @@ function Home() {
     <SiteFrame>
       <section className="mx-auto grid w-full max-w-6xl gap-16 px-6 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
         <div className="lg:col-span-7">
-          <p className="text-sm uppercase tracking-label text-bronze">A private practice</p>
-          <h1 className="mt-6 font-display text-5xl leading-none text-bone md:text-6xl lg:text-7xl">
+          <Mark hero />
+          <h1 className="mt-8 font-display text-4xl leading-none font-bold tracking-tight text-bone md:text-5xl">
             The work, carried.
-            <span className="mt-3 block font-medium italic text-bone-dim">The record, kept.</span>
+            <span className="mt-2 block text-quiet">The record, kept.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg text-bone-dim">
             Astral builds the systems that carry a firm’s work, and the estates that hold its
@@ -101,7 +101,7 @@ function Home() {
 
       <section className="border-t border-bone/15">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 lg:grid-cols-12 lg:py-28">
-          <blockquote className="font-display text-4xl leading-tight italic md:text-5xl lg:col-span-7">
+          <blockquote className="font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl lg:col-span-7">
             “The island is not a backdrop.”
           </blockquote>
           <div className="lg:col-span-5">

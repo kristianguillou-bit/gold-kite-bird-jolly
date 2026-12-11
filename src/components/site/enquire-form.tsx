@@ -106,15 +106,16 @@ export function EnquireForm() {
           <Row term="Reply" detail={ready.email} />
           <Row term="Matter" detail={interestLabel(ready.interest)} />
         </dl>
-        <blockquote className="mt-8 border-l border-bronze-deep pl-5 font-display text-2xl leading-snug italic">
+        <blockquote className="mt-8 border-l border-bronze pl-5 font-display text-2xl leading-snug font-bold tracking-tight">
           {ready.note}
         </blockquote>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href={mailtoHref(ready)} className={buttonVariants({ tone: "ink" })}>
+          <a href={mailtoHref(ready)} className={buttonVariants({ tone: "bone" })}>
             Open in your mail
           </a>
           <Button
             tone="line"
+            className="border-ink/30 text-ink hover:border-ink"
             onClick={() => {
               setReady(null);
             }}
@@ -220,7 +221,7 @@ export function EnquireForm() {
       </label>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button tone="ink" type="submit">
+        <Button tone="bone" type="submit">
           Compose the note
         </Button>
         <p className="max-w-xs text-sm text-quiet-ink">

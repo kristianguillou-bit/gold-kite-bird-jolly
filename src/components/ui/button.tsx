@@ -4,13 +4,13 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center px-6 text-sm uppercase tracking-label transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+  "inline-flex min-h-12 items-center justify-center rounded-btn px-6 text-base font-semibold tracking-tight transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       tone: {
-        bone: "bg-bone text-ink hover:bg-bone-dim",
+        bone: "bg-bronze text-ink hover:bg-gold-hot",
         ink: "bg-ink text-bone hover:bg-ink-raise",
-        line: "border border-current/30 bg-transparent hover:border-current",
+        line: "border border-bone/40 bg-transparent text-bone hover:border-bone",
       },
     },
     defaultVariants: {
