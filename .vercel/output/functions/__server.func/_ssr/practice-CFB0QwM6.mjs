@@ -1,7 +1,7 @@
 import { S as require_jsx_runtime, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as disciplines, n as SiteFrame } from "./router-J4SzZnT6.mjs";
-import { n as buttonVariants } from "./button-9EFemXln.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/practice-DXmiQuJC.js
+import { a as disciplines, r as SiteFrame } from "./router-CcYWJfgT.mjs";
+import { n as buttonVariants } from "./button-BOhJaAb7.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/practice-CFB0QwM6.js
 var import_jsx_runtime = require_jsx_runtime();
 function slug(title) {
 	return title.toLowerCase().replaceAll(" ", "-");

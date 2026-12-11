@@ -24,8 +24,17 @@ function slug(title: string) {
 function Home() {
   return (
     <SiteFrame>
-      <section className="mx-auto grid w-full max-w-6xl gap-16 px-6 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
-        <div className="lg:col-span-7">
+      <section className="relative isolate min-h-[calc(100dvh-5.25rem)] overflow-hidden">
+        <img
+          src="/images/castle-cornet-night.jpg"
+          alt="A granite harbour fort at night, warm light in the windows and a gold reflection on the water."
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_42%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/15" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-[radial-gradient(ellipse_at_center,rgba(224,178,60,0.22),transparent_68%)]" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink/80 to-transparent" />
+        <div className="relative mx-auto grid w-full max-w-6xl gap-16 px-6 py-16 lg:min-h-[calc(100dvh-5.25rem)] lg:grid-cols-12 lg:items-end lg:py-24">
+          <div className="lg:col-span-7">
           <Mark hero />
           <h1 className="mt-8 font-display text-4xl leading-none font-bold tracking-tight text-bone md:text-5xl">
             The work, carried.
@@ -44,8 +53,8 @@ function Home() {
               The practice
             </Link>
           </div>
-        </div>
-        <ol className="flex flex-col lg:col-span-5">
+          </div>
+          <ol className="flex flex-col lg:col-span-5">
           {disciplines.map((item) => (
             <li key={item.index} className="border-t border-bone/15">
               <Link
@@ -63,7 +72,11 @@ function Home() {
               </Link>
             </li>
           ))}
-        </ol>
+          </ol>
+          <p className="text-xs tracking-wide text-bone/80 lg:col-span-12 lg:text-right">
+            Castle Cornet, St Peter Port
+          </p>
+        </div>
       </section>
 
       <section className="bg-bone text-ink">

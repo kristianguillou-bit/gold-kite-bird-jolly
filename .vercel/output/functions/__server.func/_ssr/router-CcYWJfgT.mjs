@@ -5,7 +5,7 @@ import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as string, i as object, n as literal, o as union, r as number } from "../_libs/zod.mjs";
 import { n as clsx } from "../_libs/class-variance-authority+clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-J4SzZnT6.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CcYWJfgT.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -343,7 +343,6 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var practiceName = "Astral";
 var officeEmail = "enquiries@astral.gg";
 var nav = [
 	{
@@ -492,6 +491,27 @@ var interests = [
 function cn(...inputs) {
 	return twMerge(clsx(inputs));
 }
+function Mark({ hero = false }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+		className: hero ? "mark mark-hero" : "mark mark-nav",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "sr-only",
+				children: "Astral. AI automation and data."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "mark-name",
+				"aria-hidden": "true",
+				children: "ASTRAL"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "mark-sub",
+				"aria-hidden": "true",
+				children: "AI automation and data"
+			})
+		]
+	});
+}
 function SiteFrame({ tone = "ink", children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: cn("flex min-h-dvh flex-col", tone === "bone" ? "stationery bg-bone text-ink" : "bg-ink text-bone"),
@@ -547,34 +567,24 @@ function Header() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative z-40 mx-auto flex min-h-20 w-full max-w-6xl items-center justify-between gap-6 px-6",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						to: "/",
 						"aria-label": "Astral home",
-						className: "group flex items-center gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"aria-hidden": "true",
-							className: "size-2 rotate-45 bg-bronze"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "block font-display text-2xl leading-none",
-							children: practiceName
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "mt-1 block text-xs uppercase tracking-label text-quiet",
-							children: "St Peter Port"
-						})] })]
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, {})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 						"aria-label": "Primary",
 						className: "hidden items-center gap-8 md:flex",
 						children: nav.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: item.to,
-							className: cn("text-sm uppercase tracking-label transition-colors duration-200", pathname === item.to ? "text-bone underline decoration-bronze underline-offset-4" : "text-quiet hover:text-bone"),
+							className: cn("inline-flex min-h-11 items-center text-sm font-medium tracking-wide transition-colors duration-200", pathname === item.to ? "text-bronze" : "text-bone hover:text-bronze"),
 							children: item.label
 						}, item.to))
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						ref: menuButton,
 						type: "button",
-						className: "inline-flex min-h-11 min-w-11 items-center justify-center text-sm uppercase tracking-label text-bone md:hidden",
+						className: "inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium tracking-wide text-bone md:hidden",
 						"aria-expanded": open,
 						"aria-controls": "site-menu",
 						onClick: () => setOpen((value) => !value),
@@ -608,10 +618,7 @@ function Footer({ tone }) {
 		className: cn("border-t", tone === "bone" ? "border-ink/15" : "border-bone/15"),
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-end sm:justify-between",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "font-display text-3xl leading-none",
-				children: practiceName
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: cn("mt-3 max-w-sm text-sm", quiet),
 				children: "A private practice for artificial intelligence, automation, and data."
 			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -656,7 +663,7 @@ function NotFoundView() {
 		]
 	});
 }
-var styles_default = "/assets/styles-Bu8nDkwu.css";
+var styles_default = "/assets/styles-zVYt9E0G.css";
 var APP_NAME = "Astral";
 var Route$4 = createRootRoute({
 	head: () => ({
@@ -673,7 +680,7 @@ var Route$4 = createRootRoute({
 			},
 			{
 				name: "theme-color",
-				content: "#0e0c0a"
+				content: "#0e0e0e"
 			}
 		],
 		links: [
@@ -685,19 +692,6 @@ var Route$4 = createRootRoute({
 			{
 				rel: "stylesheet",
 				href: styles_default
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.googleapis.com"
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossOrigin: "anonymous"
-			},
-			{
-				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Sora:wght@300;400;500&display=swap"
 			},
 			{
 				rel: "manifest",
@@ -721,7 +715,7 @@ var Route$4 = createRootRoute({
 	}),
 	notFoundComponent: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFrame, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFoundView, {}) })
 });
-var $$splitComponentImporter$3 = () => import("./routes-C_2-6rRt.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-kI7ll5i7.mjs");
 var Route$3 = createFileRoute("/")({
 	head: () => ({ meta: [{ title: "Astral — AI automation and data, Guernsey" }, {
 		name: "description",
@@ -729,7 +723,7 @@ var Route$3 = createFileRoute("/")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./enquire-B4OKWBkh.mjs");
+var $$splitComponentImporter$2 = () => import("./enquire-yBOHVRd1.mjs");
 var Route$2 = createFileRoute("/enquire")({
 	head: () => ({ meta: [{ title: "Enquire — Astral" }, {
 		name: "description",
@@ -737,7 +731,7 @@ var Route$2 = createFileRoute("/enquire")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./guernsey-CYVgs_qe.mjs");
+var $$splitComponentImporter$1 = () => import("./guernsey-BRMNMpE2.mjs");
 var Route$1 = createFileRoute("/guernsey")({
 	head: () => ({ meta: [{ title: "Guernsey — Astral" }, {
 		name: "description",
@@ -745,7 +739,7 @@ var Route$1 = createFileRoute("/guernsey")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./practice-DXmiQuJC.mjs");
+var $$splitComponentImporter = () => import("./practice-CFB0QwM6.mjs");
 var Route = createFileRoute("/practice")({
 	head: () => ({ meta: [{ title: "The practice — Astral" }, {
 		name: "description",
@@ -785,4 +779,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { interests as a, refusals as c, disciplines as i, steps as l, SiteFrame as n, islandFacts as o, cn as r, officeEmail as s, router_exports as t };
+export { disciplines as a, officeEmail as c, cn as i, refusals as l, Mark as n, interests as o, SiteFrame as r, islandFacts as s, router_exports as t, steps as u };
