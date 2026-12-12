@@ -1,0 +1,214 @@
+import { bend } from "./lens.js";
+
+const IVORY = "rgba(243, 239, 230,";
+const COPPER = "rgba(224, 163, 106,";
+
+function mulberry32(seed) {
+  return function rand() {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function mountHero(canvas) {
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return () => {};
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const section = canvas.closest("section");
+  const pointer = { x: -4000, y: -4000, on: false };
+  const rand = mulberry32(11);
+  const stars = Array.from({ length: 280 }, () => ({
+    x: rand(),
+    y: rand(),
+    r: rand() * 1.35 + 0.15,
+    a: rand() * 0.55 + 0.1,
+    tw: rand() * Math.PI * 2,
+  }));
+  const streaks = Array.from({ length: 10 }, () => ({
+    x: rand(),
+    y: rand(),
+    len: 80 + rand() * 180,
+    speed: 0.04 + rand() * 0.08,
+    a: 0.2 + rand() * 0.35,
+    life: rand(),
+  }));
+  const sparks = [0.1, 1.2, 2.4, 3.5, 4.7, 5.6];
+  let raf = 0;
+  let alive = true;
+  let visible = true;
+  let size = { w: 1, h: 1 };
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    size = { w, h };
+  }
+
+  function ring(cx, cy, rx, ry, rot, color, width, reach, strength) {
+    ctx.beginPath();
+    const steps = 150;
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2 + rot;
+      let x = cx + Math.cos(a) * rx;
+      let y = cy + Math.sin(a) * ry;
+      if (pointer.on) {
+        [x, y] = bend(x, y, pointer.x, pointer.y, reach, strength);
+      }
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function draw(now) {
+    const { w, h } = size;
+    const t = reduce ? 0.6 : now * 0.001;
+    const s = Math.min(w, h) / 820;
+    const cx = w * 0.5 + (pointer.on ? (pointer.x - w * 0.5) * 0.015 : 0);
+    const cy = h * 0.3 + (pointer.on ? (pointer.y - h * 0.3) * 0.012 : 0);
+    const reach = 240 * s;
+    const strength = 34 * s;
+
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+
+    for (const star of stars) {
+      const flicker = 0.7 + Math.sin(t * 1.5 + star.tw) * 0.3;
+      const tint = star.tw > 4;
+      ctx.fillStyle = tint
+        ? `hsla(${star.tw * 57}, 70%, 72%, ${star.a * flicker})`
+        : `${IVORY} ${star.a * flicker})`;
+      ctx.beginPath();
+      ctx.arc(star.x * w, star.y * h, star.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (const streak of streaks) {
+      if (!reduce) streak.life += streak.speed * 0.016;
+      if (streak.life > 1) {
+        streak.life = 0;
+        streak.x = Math.random();
+        streak.y = Math.random() * 0.7;
+      }
+      const x = (streak.x + streak.life * 0.25) * w;
+      const y = (streak.y + streak.life * 0.18) * h;
+      ctx.strokeStyle = `rgba(255, 236, 214, ${streak.a * (1 - streak.life)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + streak.len, y + streak.len * 0.32);
+      ctx.stroke();
+    }
+
+    const rings = [
+      { k: 0.55, copper: false, width: 0.6, alpha: 0.2 },
+      { k: 0.95, copper: true, width: 1.25, alpha: 0.95 },
+      { k: 1.35, copper: false, width: 0.7, alpha: 0.28 },
+      { k: 1.85, copper: true, width: 0.8, alpha: 0.38 },
+      { k: 2.45, copper: false, width: 0.55, alpha: 0.16 },
+      { k: 3.15, copper: false, width: 0.4, alpha: 0.1 },
+    ];
+
+    const paint = (alphaScale, bendReach, bendStrength) => {
+      for (const ringSpec of rings) {
+        const rx = 128 * s * ringSpec.k;
+        const ry = rx * 0.2;
+        const color = ringSpec.copper
+          ? `${COPPER} ${ringSpec.alpha * alphaScale})`
+          : `${IVORY} ${ringSpec.alpha * alphaScale})`;
+        ring(
+          cx,
+          cy,
+          rx,
+          ry,
+          t * (0.04 + ringSpec.k * 0.01),
+          color,
+          ringSpec.width,
+          bendReach,
+          bendStrength,
+        );
+      }
+    };
+
+    const horizon = cy + 18 * s;
+    ctx.save();
+    ctx.translate(0, horizon);
+    ctx.scale(1, -0.55);
+    ctx.translate(0, -horizon);
+    ctx.globalAlpha = 0.45;
+    paint(0.35, 0, 0);
+    ctx.restore();
+
+    paint(1, reach, strength);
+
+    const sparkRx = 128 * s * 0.95;
+    const sparkRy = sparkRx * 0.2;
+    for (let i = 0; i < sparks.length; i++) {
+      const a = sparks[i] + t * (i % 2 === 0 ? 0.22 : -0.16);
+      let x = cx + Math.cos(a) * sparkRx;
+      let y = cy + Math.sin(a) * sparkRy;
+      if (pointer.on) [x, y] = bend(x, y, pointer.x, pointer.y, reach, strength);
+      ctx.beginPath();
+      ctx.fillStyle = i % 2 === 0 ? "#f3efe6" : "#e0a36a";
+      ctx.arc(x, y, i === 0 ? 2.4 : 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function frame(now) {
+    if (!alive) return;
+    if (visible) draw(now);
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+
+  function onPointer(event) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = event.clientX - rect.left;
+    pointer.y = event.clientY - rect.top;
+    pointer.on = true;
+    if (reduce) draw(0);
+  }
+
+  function onLeave() {
+    pointer.on = false;
+    if (reduce) draw(0);
+  }
+
+  resize();
+  draw(0);
+  if (!reduce) raf = requestAnimationFrame(frame);
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvas);
+  section?.addEventListener("pointermove", onPointer);
+  section?.addEventListener("pointerleave", onLeave);
+
+  const visibility = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+    },
+    { threshold: 0.05 },
+  );
+  visibility.observe(canvas);
+
+  return () => {
+    alive = false;
+    cancelAnimationFrame(raf);
+    resizeObserver.disconnect();
+    visibility.disconnect();
+    section?.removeEventListener("pointermove", onPointer);
+    section?.removeEventListener("pointerleave", onLeave);
+  };
+}
