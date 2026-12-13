@@ -13,6 +13,10 @@ export default defineConfig({
         main: resolve(root, "index.html"),
         privacy: resolve(root, "privacy.html"),
         terms: resolve(root, "terms.html"),
+        cookies: resolve(root, "cookies.html"),
+        "work/infinity-gardens": resolve(root, "work/infinity-gardens.html"),
+        "work/the-join": resolve(root, "work/the-join.html"),
+        "work/the-week": resolve(root, "work/the-week.html"),
       },
     },
   },
@@ -24,6 +28,8 @@ export default defineConfig({
           const path = req.url?.split("?")[0];
           if (path === "/privacy" || path === "/privacy/") req.url = "/privacy.html";
           if (path === "/terms" || path === "/terms/") req.url = "/terms.html";
+          if (path === "/cookies" || path === "/cookies/") req.url = "/cookies.html";
+          if (path && /^\/work\/[a-z-]+\/?$/.test(path)) req.url = path.replace(/\/$/, "") + ".html";
           next();
         });
       },

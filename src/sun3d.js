@@ -13,8 +13,11 @@ function hasWebGL() {
   }
 }
 
-export function mountSun(canvas) {
-  if (!hasWebGL()) return () => {};
+export function mountSun(canvas, { onFrame } = {}) {
+  if (!hasWebGL()) {
+    document.documentElement.classList.add("no-webgl");
+    return () => {};
+  }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobile = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   const section = canvas.closest("section");
@@ -23,6 +26,7 @@ export function mountSun(canvas) {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   } catch {
+    document.documentElement.classList.add("no-webgl");
     return () => {};
   }
   renderer.autoClear = false;
@@ -30,6 +34,7 @@ export function mountSun(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const sun = createSun(THREE, renderer, { mobile });
+  const centre = new THREE.Vector3();
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   let width = 1;
   let height = 1;
@@ -58,10 +63,18 @@ export function mountSun(canvas) {
     const k = reduce ? 1 : Math.min(1, since / 6);
     const ease = 1 - Math.pow(1 - k, 3);
     // Portrait screens use a wider lens, so pull the camera back to keep the sun about the size Astral's old one was.
-    const approach = width < height ? -0.35 + 0.35 * ease : 0.6 + 0.32 * ease;
+    const approach = width < height ? -0.1 + 0.32 * ease : 0.6 + 0.32 * ease;
     sun.update(clock, { approach, pointerX: pointer.x, pointerY: pointer.y, aspect: width / height });
     renderer.clear();
     renderer.render(sun.scene, sun.camera);
+    if (onFrame) {
+      // Project the sun's disc (radius 10 at the origin) into CSS pixels for the logo layer.
+      centre.set(0, 0, 0).project(sun.camera);
+      const dist = sun.camera.position.length();
+      const half = Math.tan(THREE.MathUtils.degToRad(sun.camera.fov) / 2);
+      const radius = (Math.tan(Math.asin(Math.min(0.99, 10 / dist))) / half) * (height / 2);
+      onFrame(((centre.x + 1) / 2) * width, ((1 - centre.y) / 2) * height, radius);
+    }
   }
 
   function frame(now) {
