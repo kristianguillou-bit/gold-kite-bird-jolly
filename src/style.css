@@ -709,7 +709,8 @@ body.has-cursor button {
 .offer h2,
 .method h2,
 .island h2,
-.contact h2 {
+.contact h2,
+.interval h2 {
   font-size: clamp(2.8rem, 5.6vw, 4.8rem);
   max-width: 16ch;
 }
@@ -807,6 +808,15 @@ main,
 .island,
 .contact {
   position: relative;
+}
+
+.interval {
+  display: grid;
+  align-items: center;
+  min-height: 72vh;
+  min-height: 72svh;
+  padding: 16vh max(6vw, 22px);
+  scroll-margin-top: 110px;
 }
 
 .sun {
