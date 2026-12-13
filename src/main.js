@@ -7,7 +7,9 @@ import "./style.css";
 import { mountHero } from "./hero.js";
 import { mountGroupe } from "./groupe.js";
 import { mountCursor } from "./cursor.js";
-import { mountDrift, mountFolio, mountNebula, mountSky, mountSun } from "./scenes.js";
+import { mountDrift, mountFolio, mountNebula, mountSky } from "./scenes.js";
+import { mountSun } from "./sun3d.js";
+import { playArrivalWarp } from "./warp-arrival.js";
 
 document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = String(new Date().getFullYear());
@@ -57,7 +59,9 @@ function dismissIntro() {
   if (!intro || leaving) return;
   leaving = true;
   document.body.classList.remove("is-intro");
-  document.body.classList.add("is-ready");
+  const ready = () => document.body.classList.add("is-ready");
+  // Light-speed arrival (once per session); the page content appears as it slows down.
+  if (!playArrivalWarp({ onReveal: ready })) ready();
   intro.classList.add("is-leaving");
   const done = () => intro.remove();
   intro.addEventListener("transitionend", done, { once: true });
