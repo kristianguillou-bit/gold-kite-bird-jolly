@@ -820,9 +820,6 @@ main,
 .sun {
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  align-items: end;
-  padding: 14vh 6vw 12vh;
   scroll-margin-top: 80px;
 }
 
@@ -840,24 +837,10 @@ main,
   pointer-events: none;
 }
 
-.sun-copy,
 .island .reveal,
 .contact-inner {
   position: relative;
   z-index: 1;
-}
-
-.sun-copy {
-  text-align: center;
-}
-
-.sun-copy h2 {
-  font-size: clamp(3rem, 6.2vw, 5.6rem);
-  text-shadow: 0 12px 40px #000;
-}
-
-.sun-copy .deck {
-  text-shadow: 0 8px 24px #000;
 }
 
 .island {
