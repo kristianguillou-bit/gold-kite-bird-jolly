@@ -36,7 +36,11 @@ export function mountHero(canvas) {
     a: 0.2 + rand() * 0.35,
     life: rand(),
   }));
-  const sparks = [0.1, 1.2, 2.4, 3.5, 4.7, 5.6];
+  const planets = [
+    { phase: 0.1, speed: 0.22, name: "Guernsey", fill: "#f3efe6" },
+    { phase: 3.5, speed: -0.16, name: "Jersey", fill: "#e0a36a" },
+  ];
+  const planetR = 3.4;
   let raf = 0;
   let alive = true;
   let visible = true;
@@ -153,18 +157,57 @@ export function mountHero(canvas) {
 
     paint(1, reach, strength);
 
-    const sparkRx = 128 * s * 0.95;
-    const sparkRy = sparkRx * 0.2;
-    for (let i = 0; i < sparks.length; i++) {
-      const a = sparks[i] + t * (i % 2 === 0 ? 0.22 : -0.16);
-      let x = cx + Math.cos(a) * sparkRx;
-      let y = cy + Math.sin(a) * sparkRy;
-      if (pointer.on) [x, y] = bend(x, y, pointer.x, pointer.y, reach, strength);
+    const orbitRx = 128 * s * 0.95;
+    const orbitRy = orbitRx * 0.2;
+    const hitR = 18;
+    ctx.save();
+    ctx.font = '400 13px Outfit, "Avenir Next", "Segoe UI", sans-serif';
+    ctx.letterSpacing = "0.14em";
+    const placed = planets.map((planet) => {
+      const a = planet.phase + t * planet.speed;
+      const x = cx + Math.cos(a) * orbitRx;
+      const y = cy + Math.sin(a) * orbitRy;
+      const width = ctx.measureText(planet.name).width;
+      const gap = planetR + 12;
+      const pad = 14;
+      let side = x >= cx ? 1 : -1;
+      if (side > 0 && x + gap + width > w - pad) side = -1;
+      if (side < 0 && x - gap - width < pad) side = 1;
+      const left = side > 0 ? x + gap : x - gap - width;
+      return { ...planet, x, y, side, left, width };
+    });
+    let hovered = -1;
+    let nearest = Infinity;
+    if (pointer.on) {
+      placed.forEach((planet, i) => {
+        const dist = Math.hypot(pointer.x - planet.x, pointer.y - planet.y);
+        const nearWord =
+          pointer.x >= planet.left - 8 &&
+          pointer.x <= planet.left + planet.width + 8 &&
+          pointer.y >= planet.y - 14 &&
+          pointer.y <= planet.y + 14;
+        if ((dist <= hitR || nearWord) && dist < nearest) {
+          nearest = dist;
+          hovered = i;
+        }
+      });
+    }
+    for (const planet of placed) {
       ctx.beginPath();
-      ctx.fillStyle = i % 2 === 0 ? "#f3efe6" : "#e0a36a";
-      ctx.arc(x, y, i === 0 ? 2.4 : 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = planet.fill;
+      ctx.arc(planet.x, planet.y, planetR, 0, Math.PI * 2);
       ctx.fill();
     }
+    if (hovered >= 0) {
+      const planet = placed[hovered];
+      ctx.textAlign = planet.side > 0 ? "left" : "right";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#f3efe6";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+      ctx.shadowBlur = 12;
+      ctx.fillText(planet.name, planet.x + planet.side * (planetR + 12), planet.y);
+    }
+    ctx.restore();
   }
 
   function frame(now) {
