@@ -9,6 +9,10 @@ import { mountGroupe } from "./groupe.js";
 import { mountCursor } from "./cursor.js";
 import { mountDrift, mountFolio, mountNebula, mountSky, mountSun } from "./scenes.js";
 
+document.querySelectorAll("[data-year]").forEach((node) => {
+  node.textContent = String(new Date().getFullYear());
+});
+
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const intro = document.querySelector("#intro");
 const nav = document.querySelector("#nav");
