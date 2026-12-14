@@ -5,6 +5,7 @@ import "@fontsource/outfit/400.css";
 import "@fontsource/outfit/500.css";
 import "./style.css";
 import { mountCursor } from "./cursor.js";
+import { mountNavMenus } from "./nav-menu.js";
 
 document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = String(new Date().getFullYear());
@@ -12,6 +13,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 
 document.body.classList.add("is-ready");
 mountCursor();
+mountNavMenus();
 
 const nav = document.querySelector("#nav");
 window.addEventListener(

@@ -33,14 +33,29 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="/#groupe">About</a>
         <a href="/#services">Expertise</a>
-        <a href="/#portfolio">Recent Projects</a>
+        <div class="nav-drop" data-nav-drop>
+          <button class="nav-drop-btn" type="button" id="projects-btn" aria-expanded="false" aria-controls="projects-menu" aria-haspopup="true" data-target="#portfolio">Projects <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+          <div class="nav-menu" id="projects-menu" hidden>
+            <a class="nav-menu-all" href="/#portfolio">All projects</a>
+            <p class="nav-menu-head" id="pm-business">Business Projects</p>
+            <ul aria-labelledby="pm-business">
+              <li><a href="/projects/bookkeeping-to-bookkeeping">Bookkeeping to Bookkeeping</a></li>
+              <li><a href="/projects/timesheets-to-payroll">Timesheets to Payroll</a></li>
+              <li><a href="/projects/personal-administration">Personal Administration</a></li>
+            </ul>
+            <p class="nav-menu-head" id="pm-personal">Personal Projects</p>
+            <ul aria-labelledby="pm-personal">
+              <li><a href="/projects/ancestry">Ancestry</a></li>
+            </ul>
+          </div>
+        </div>
         <a href="/#contact">Contact</a>
       </nav>
     </header>
 
     <main class="legal light case" id="top">
-      <article class="legal-inner">
-        <a class="back-link" href="/#portfolio">&larr; Recent Projects</a>
+      <article class="legal-inner case-wide">
+        <a class="back-link" href="/#portfolio">&larr; Projects</a>
         <img class="case-logo" src="/work/infinity-gardens-logo.svg" alt="Infinity Gardens logo" width="288" height="162" />
         <h1>Infinity Gardens: our first client</h1>
         <div class="case-body">
@@ -50,23 +65,88 @@
             evenings on paperwork: timesheets, job sheets, invoices, supplier
             bills, payroll and a busy inbox.
           </p>
-          <!-- More paragraphs go here. -->
+          <p>Kristian at Astral built him a team of 16 AI assistants across all three businesses. Each one has a single job. One looks after staff hours and payroll, one turns job sheets into invoices, one keeps Xero reconciled, one prepares supplier payments, and others look after the inboxes, scan and file paperwork, and handle marketing. A custom staff app replaced the paper timesheets: staff log their day on their phones, and the records file themselves into Google Drive every night. A chief-of-staff assistant sits across the whole team and sends a morning brief.</p>
+          <p>The assistants do the preparation, and the owner keeps the decisions. Invoices are created as drafts. Emails are drafted for review. Every payment is set up in Revolut but only goes out when the director approves it in the app. The assistants check their own work and ask a short list of questions when something doesn't add up, rather than guessing.</p>
+          <p>The result is that the routine admin runs every day without him, each business's records stay separate, and he spends his time approving work rather than doing it.</p>
+        </div>
+        <div class="case-studies">
+        <section class="cs-card" aria-labelledby="cs1-title">
+        <h2 id="cs1-title">Case study 1: Timesheets to pay</h2>
+        <p class="cs-headline"><span class="cs-label">Headline</span> From a tap on a phone to wages in the bank, with every hour checked twice.</p>
+        <h3 class="cs-sub">The problem</h3>
+        <p>Staff filled in paper timesheets and job sheets every day. Someone then had to read the handwriting, type up the hours, check them against the jobs, and pass them to payroll.</p>
+        <h3 class="cs-sub">The flow</h3>
+        <ol class="cs-flow">
+        <li><strong>Staff log their day in the app.</strong> Each person signs in to the Infinity Gardens staff app on their phone with a personal PIN. They record a job sheet for each site they work at, and their timesheet is built from those job sheets. Holiday requests go through the same app.</li>
+        <li><strong>The day closes itself.</strong> Every night the app locks the day's entries and files everything into Google Drive under Staff &amp; Payroll: job sheet PDFs, the weekly timesheet and the day's data files. The office can still correct an entry after the day has closed.</li>
+        <li><strong>The builder assistant checks every entry.</strong> At 6am and 6pm an assistant reads what was entered and reports anything that looks wrong: hours on a job sheet with no matching timesheet line, blank fields, or staff due in who logged nothing.</li>
+        <li><strong>Paper is still covered.</strong> During the switch-over, scanned paper sheets are picked up from the inbox and the scanner, filed to the same Drive folders, and matched against the app so nothing is counted twice.</li>
+        <li><strong>The HR assistant builds the payroll timesheets.</strong> Every morning from Monday to Saturday it adds the new hours to the weekly and monthly payroll timesheets. It checks them against the business's rules: no starts before the agreed time, part-time hour caps, and no one paid twice for the same time. Anything it can't settle goes to the director as a short question. If a staff member needs to confirm their hours, it drafts the email for the director to send.</li>
+        <li><strong>The week is archived.</strong> At the end of each week the completed timesheet is saved to that week's folder and the live sheet is reset.</li>
+        <li><strong>Payroll is prepared for approval.</strong> Payroll moves in-house in January 2027 (an outside bureau runs it until then). From then on, once the final hours are approved, the HR assistant prepares the payslips, an approval sheet, a payment schedule and the quarterly tax and social security return for the director to check. A full test run reproduced the outgoing bureau's figures for every employee.</li>
+        <li><strong>Wages are paid through Revolut (from January 2027).</strong> The payment schedule is set out so the Revolut assistant can turn it into payment drafts. The director reviews and approves them in the Revolut app, and the money lands in each person's bank account.</li>
+        <li><strong>The books catch up.</strong> The wage payments come through on the Xero bank feed, and the Xero assistant reconciles them in its morning run. Anything unusual, like a payment that appears twice, gets flagged.</li>
+        </ol>
+        <h3 class="cs-sub">The result</h3>
+        <p>Paper timesheets are being phased out. Hours are checked every day instead of at month end, and the director's part is answering a few questions and approving the run.</p>
+        </section>
+        <section class="cs-card" aria-labelledby="cs2-title">
+        <h2 id="cs2-title">Case study 2: Invoicing and paying invoices</h2>
+        <p class="cs-headline"><span class="cs-label">Headline</span> Every job billed and every supplier paid, with nothing sent or paid without the owner's say-so.</p>
+        <h3 class="cs-sub">The problem</h3>
+        <p>Billing depended on someone working through a pile of job sheets, deciding which business each job belonged to, and typing invoices into Xero. Supplier invoices came in by email and on paper, and it was hard to tell what had already been paid.</p>
+        <h3 class="cs-part">Part A: Billing clients</h3>
+        <ol class="cs-flow">
+        <li><strong>Job sheets arrive.</strong> Job sheets from the staff app and from scanned paper land in Google Drive.</li>
+        <li><strong>The jobs and billing assistant picks them up.</strong> Every weekday morning it adds new jobs to the weekly and monthly job summaries. It sorts each job to the right business: garden customers, the property company's sites, or the bistro, whose work goes on its own tracker and never on an Infinity Gardens invoice. Agreed rates are applied, and free-of-charge jobs are kept off every invoice.</li>
+        <li><strong>It checks what's already billed.</strong> It reads Xero to see which jobs are already on an invoice. For the rest it proposes invoice lines and asks about anything it can't settle, such as an unnamed customer or a missing price.</li>
+        <li><strong>Drafts go into Xero.</strong> The Xero assistant creates or updates the invoices, always as drafts. Customers billed monthly get one draft that stays open until the period ends.</li>
+        <li><strong>The owner reviews and sends.</strong> The director checks the drafts and approves them, and invoices go out from Xero only when he says so.</li>
+        <li><strong>Payments are matched.</strong> When a customer pays, the morning bank reconciliation spots the receipt and suggests the matching invoice. The director confirms the match.</li>
+        </ol>
+        <h3 class="cs-part">Part B: Paying suppliers</h3>
+        <ol class="cs-flow">
+        <li><strong>Bills arrive.</strong> Supplier invoices come by email to the business inbox or on paper through the office scanner.</li>
+        <li><strong>They're sorted and filed.</strong> The email assistant watches the inbox and sorts each invoice to the company it belongs to. The scanning assistant files every invoice and receipt in Google Drive by company, year and supplier, with a consistent file name.</li>
+        <li><strong>The unpaid list is checked.</strong> The Revolut assistant keeps an unpaid bills list. Before it marks anything unpaid, it checks Xero and the bank to make sure the bill hasn't already been paid. Bills for the property company or the bistro go to their own Revolut assistants.</li>
+        <li><strong>Payments are prepared, not sent.</strong> When the director says which bills to pay, the assistant sets up the payee and a payment draft in Revolut Business with the right amount and invoice reference. Its access to Revolut is set up so it can only prepare payments. It has no permission to send money.</li>
+        <li><strong>The owner approves.</strong> The director reviews the batch and approves it in the Revolut app. Nothing goes out until he does. A regular weekly payment run is planned.</li>
+        <li><strong>The books are updated.</strong> The payment shows up in Xero and is reconciled.</li>
+        </ol>
+        <h3 class="cs-sub">The result</h3>
+        <p>Work is billed within days, not left in a pile. Each business's costs stay separate, double payments are caught before they happen, and every invoice and payment still goes through the owner.</p>
+        </section>
+        <section class="cs-card" aria-labelledby="cs3-title">
+        <h2 id="cs3-title">Case study 3: Xero at the centre</h2>
+        <p class="cs-headline"><span class="cs-label">Headline</span> One set of books, kept up to date every morning by the assistants that feed it.</p>
+        <h3 class="cs-sub">The problem</h3>
+        <p>Xero was only as current as the last time someone had a spare evening. Invoices sat unsent, bank lines went unreconciled, and the other systems didn't talk to it.</p>
+        <h3 class="cs-sub">The flow</h3>
+        <ol class="cs-flow">
+        <li><strong>A dedicated Xero assistant.</strong> One assistant connects to Infinity Gardens' Xero through its own secure app connection. It's the only assistant that edits Xero, which keeps changes in one place.</li>
+        <li><strong>Job sheets become draft invoices.</strong> The jobs and billing assistant proposes invoice lines from each day's job sheets. The Xero assistant turns them into draft invoices at the customer's agreed rate. Nothing is approved or sent without the director.</li>
+        <li><strong>Time-based billing from the HR side.</strong> Where a customer is billed by the hour each month, the HR assistant passes on the hours from the timesheets so the monthly draft stays accurate.</li>
+        <li><strong>Morning bank reconciliation.</strong> Every weekday at 7:30am the Xero assistant reconciles the bank feed. It only confirms lines that match the director's own bank rules. Everything else comes to him in a short list with a suggested account code and any matching invoice.</li>
+        <li><strong>Wages and supplier payments.</strong> Wage payments and supplier payments made through Revolut flow back into Xero and are reconciled against the right accounts.</li>
+        <li><strong>The payment assistants check Xero first.</strong> Before flagging a supplier bill as unpaid, the Revolut assistants check Xero, so the books and the payment list agree.</li>
+        <li><strong>The businesses stay separate.</strong> Bistro work is kept out of the Infinity Gardens books entirely, and property company work is billed to the property company, so each set of accounts stays clean.</li>
+        <li><strong>History and reporting.</strong> The Xero assistant has exported the full invoice history and can report on what's been invoiced, what's owed and what's still in draft.</li>
+        </ol>
+        <h3 class="cs-sub">The result</h3>
+        <p>The books are reconciled daily, every job ends up on an invoice, and Xero is the single source of truth that the other assistants work from, while the director keeps the final say on anything that leaves the business.</p>
+        </section>
         </div>
       </article>
     </main>
 
     <footer class="footer">
-      <a class="mark mark-foot" href="#top" aria-label="Astral, back to top">
-        <img src="/astral-logo.png" alt="" width="2032" height="774" draggable="false" />
-      </a>
-      <p>Making operations more efficient</p>
-      <p class="fine">© <span data-year>2026</span> Astral. Guernsey, Channel Islands.</p>
       <nav class="footer-links" aria-label="Legal">
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms of Use</a>
         <a href="/cookies">Cookie Policy</a>
       </nav>
-      <p class="fine">
+      <p class="fine footer-copy">© <span data-year>2026</span> Astral. Guernsey, Channel Islands.</p>
+      <p class="fine footer-contact">
         <a class="footer-mail" href="mailto:kristian@astralai.co.uk">kristian@astralai.co.uk</a>
         <span class="footer-sep" aria-hidden="true">·</span>
         <a class="footer-tel" href="tel:+447480813635">07480 813635</a>

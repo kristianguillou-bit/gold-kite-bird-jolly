@@ -11,6 +11,7 @@ import { mountDrift, mountFolio, mountNebula, mountSky } from "./scenes.js";
 import { mountSun } from "./sun3d.js";
 import { mountSunTools } from "./sun-tools.js";
 import { playArrivalWarp } from "./warp-arrival.js";
+import { mountNavMenus } from "./nav-menu.js";
 
 document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = String(new Date().getFullYear());
@@ -38,6 +39,7 @@ if (driftCanvas) mountDrift(driftCanvas);
 if (nebulaCanvas) mountNebula(nebulaCanvas);
 document.querySelectorAll(".folio-canvas").forEach((canvas) => mountFolio(canvas));
 mountCursor();
+mountNavMenus();
 
 const contactForm = document.querySelector("#contact-form");
 contactForm?.addEventListener("submit", (event) => {
@@ -102,7 +104,7 @@ window.addEventListener(
 );
 
 const sections = [...document.querySelectorAll("main > section")];
-const navLinks = [...document.querySelectorAll(".nav-links a")];
+const navLinks = [...document.querySelectorAll(".nav-links > a, .nav-links .nav-drop-btn")];
 
 if (sections.length && "IntersectionObserver" in window) {
   const spy = new IntersectionObserver(
@@ -112,7 +114,7 @@ if (sections.length && "IntersectionObserver" in window) {
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (!visible) return;
       navLinks.forEach((link) => {
-        link.classList.toggle("is-here", link.getAttribute("href") === `#${visible.target.id}`);
+        link.classList.toggle("is-here", (link.getAttribute("href") || link.dataset.target) === `#${visible.target.id}`);
       });
     },
     { rootMargin: "-40% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] },
