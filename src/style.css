@@ -7,7 +7,7 @@
   --copper: #e0a36a;
   --serif: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-  --nav: 92px;
+  --nav: 101px;
   color-scheme: dark;
 }
 
@@ -390,7 +390,6 @@ p {
   background: linear-gradient(var(--ivory), transparent);
 }
 
-.method,
 .island,
 .contact,
 .offer,
@@ -438,26 +437,6 @@ p {
   background: #141414;
   color: #f6f3ec;
   border-color: #141414;
-}
-
-.method {
-  position: relative;
-  overflow: hidden;
-}
-
-#nebula-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.method-copy {
-  position: relative;
-  z-index: 1;
-  width: min(520px, 42%);
-  margin-left: auto;
 }
 
 .folio {
@@ -706,7 +685,6 @@ body.has-cursor button {
 }
 
 .offer h2,
-.method h2,
 .island h2,
 .contact h2,
 .interval h2 {
@@ -728,15 +706,6 @@ body.has-cursor button {
   margin-right: auto;
 }
 
-.method .section-intro {
-  position: relative;
-  z-index: 1;
-}
-
-.method .section-intro h2 {
-  text-shadow: 0 10px 28px #000;
-}
-
 .section-intro .section-deck,
 .island .section-deck {
   max-width: 38rem;
@@ -745,47 +714,6 @@ body.has-cursor button {
 
 .island .section-deck + .section-deck {
   margin-top: 14px;
-}
-
-.method-list {
-  list-style: none;
-  margin: 8vh 0 0;
-  padding: 0;
-}
-
-.method-list li {
-  display: grid;
-  grid-template-columns: minmax(90px, 160px) minmax(0, 1fr);
-  gap: 18px 28px;
-  align-items: start;
-  padding: 34px 0;
-  border-top: 1px solid var(--line);
-}
-
-.method-list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.num {
-  font-family: var(--serif);
-  font-size: clamp(2.8rem, 4vw, 4.2rem);
-  line-height: 0.8;
-  color: rgba(243, 239, 230, 0.32);
-  transition: color 0.35s ease;
-}
-
-.method-list li:hover .num {
-  color: var(--copper);
-}
-
-.method-list h3 {
-  font-size: clamp(2rem, 3vw, 2.8rem);
-}
-
-.method-list p {
-  max-width: 40rem;
-  margin-top: 10px;
-  color: var(--soft);
 }
 
 .sky {
@@ -1047,16 +975,6 @@ main,
 }
 
 @media (max-width: 860px) {
-  #nebula-canvas {
-    top: auto;
-    height: 46vh;
-  }
-
-  .method-copy {
-    width: 100%;
-    margin-top: 4vh;
-  }
-
   .folio {
     grid-template-columns: 1fr;
   }
@@ -1129,11 +1047,6 @@ main,
   .facts {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-
-  .method-list li {
-    grid-template-columns: 1fr;
-    gap: 8px;
   }
 
 }
@@ -1496,11 +1409,6 @@ main .section-title {
   text-decoration: none;
 }
 .nav-menu a:hover {
-  color: var(--ivory);
-}
-.nav-menu .nav-menu-all {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
   color: var(--ivory);
 }
 .nav-menu-head {
@@ -1952,4 +1860,77 @@ main .section-title {
   .hero .statement {
     font-size: 1.02rem;
   }
+}
+
+/* ---- Round 8: smaller title-case hero copy, bigger nav, no orb on drop-down, spacing ---- */
+.mark-nav {
+  --mh: 39.6px;
+}
+.nav-links a,
+.nav-links .nav-drop-btn {
+  color: #ece6db;
+  font-size: 16.5px;
+  font-weight: 500;
+}
+.nav-links a:hover,
+.nav-links a.is-here,
+.nav-links .nav-drop-btn:hover,
+.nav-links .nav-drop-btn[aria-expanded="true"],
+.nav-links .nav-drop-btn.is-here {
+  color: #fff;
+}
+.nav-menu-head:first-child {
+  margin-top: 0;
+}
+/* the divider now sits between Business Projects and Personal Projects */
+.nav-menu #pm-personal {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.hero {
+  padding-top: max(calc(var(--nav) + 4vh), 52vh);
+}
+.hero h1.hero-line {
+  font-size: clamp(1rem, 1.87vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: none;
+}
+.hero .statement {
+  max-width: 56ch;
+  margin: 14px auto 0;
+  font-size: clamp(0.95rem, 1.18vw, 1.1rem);
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+.hero .hero-actions {
+  margin-top: clamp(48px, 15.5vh, 150px);
+}
+.hero .hero-cta {
+  min-width: 275px;
+  padding: 19px 40px 19px calc(40px + 0.18em);
+  font-size: 13.2px;
+}
+@media (max-width: 980px) {
+  .nav-links a,
+  .nav-links .nav-drop-btn {
+    font-size: 15.4px;
+  }
+  .hero h1.hero-line {
+    font-size: clamp(1rem, 4.4vw, 1.4rem);
+    letter-spacing: 0.015em;
+  }
+  .hero .statement {
+    margin-top: 12px;
+    font-size: 0.94rem;
+  }
+  .hero .hero-actions {
+    margin-top: clamp(48px, 14vh, 130px);
+  }
+}
+
+.hero .statement {
+  text-wrap: balance;
 }

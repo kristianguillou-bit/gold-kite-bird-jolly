@@ -7,7 +7,7 @@ import "./style.css";
 import { mountHero } from "./hero.js";
 import { mountGroupe } from "./groupe.js";
 import { mountCursor } from "./cursor.js";
-import { mountDrift, mountFolio, mountNebula, mountSky } from "./scenes.js";
+import { mountDrift, mountFolio, mountSky } from "./scenes.js";
 import { mountSun } from "./sun3d.js";
 import { mountSunTools } from "./sun-tools.js";
 import { playArrivalWarp } from "./warp-arrival.js";
@@ -29,14 +29,12 @@ if (groupeCanvas && groupe) mountGroupe(groupeCanvas, groupe);
 const sky = document.querySelector("#sky");
 const sunCanvas = document.querySelector("#sun-canvas");
 const driftCanvas = document.querySelector("#drift-canvas");
-const nebulaCanvas = document.querySelector("#nebula-canvas");
 if (sky) mountSky(sky);
 if (sunCanvas) {
   const tools = mountSunTools(sunCanvas.closest("section"));
   mountSun(sunCanvas, { onFrame: tools.update });
 }
 if (driftCanvas) mountDrift(driftCanvas);
-if (nebulaCanvas) mountNebula(nebulaCanvas);
 document.querySelectorAll(".folio-canvas").forEach((canvas) => mountFolio(canvas));
 mountCursor();
 mountNavMenus();

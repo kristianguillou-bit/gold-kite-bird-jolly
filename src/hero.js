@@ -28,14 +28,42 @@ export function mountHero(canvas) {
     a: rand() * 0.55 + 0.1,
     tw: rand() * Math.PI * 2,
   }));
-  const streaks = Array.from({ length: 10 }, () => ({
-    x: rand(),
-    y: rand(),
-    len: 80 + rand() * 180,
-    speed: 0.04 + rand() * 0.08,
-    a: 0.2 + rand() * 0.35,
-    life: rand(),
-  }));
+  // Shooting stars: each one gets its own entry point, direction, speed and length when it spawns.
+  const streaks = Array.from({ length: 12 }, () => ({ ready: false, life: rand() }));
+  let lastNow = 0;
+  function spawnStreak(streak, keepLife) {
+    const { w, h } = size;
+    const r = Math.random;
+    let x;
+    let y;
+    let ang;
+    if (r() < 0.65) {
+      // enter from one of the four edges, heading inward with some sideways spread
+      const edge = Math.floor(r() * 4);
+      const spread = (r() - 0.5) * Math.PI * 0.7;
+      const base = [Math.PI / 2, Math.PI, -Math.PI / 2, 0][edge];
+      ang = base + spread;
+      x = [r() * w, w + 10, r() * w, -10][edge];
+      y = [-10, r() * h, h + 10, r() * h][edge];
+    } else {
+      // or streak across from somewhere inside the sky, at any angle
+      x = r() * w;
+      y = r() * h * 0.85;
+      ang = r() * Math.PI * 2;
+    }
+    streak.x = x;
+    streak.y = y;
+    streak.dx = Math.cos(ang);
+    streak.dy = Math.sin(ang);
+    streak.dist = (0.25 + r() * 0.5) * Math.hypot(w, h) * 0.7;
+    streak.len = 70 + r() * 200;
+    streak.speed = 0.07 + r() * 0.2; // fraction of the path per second
+    streak.a = 0.22 + r() * 0.4;
+    streak.width = 0.8 + r() * 0.8;
+    streak.life = keepLife ? streak.life : -r() * 0.8; // negative = short wait before it appears
+    streak.ready = true;
+  }
+
   const planets = [
     { phase: 0.1, speed: 0.22, name: "Guernsey", fill: "#f3efe6" },
     { phase: 3.5, speed: -0.16, name: "Jersey", fill: "#e0a36a" },
@@ -79,8 +107,8 @@ export function mountHero(canvas) {
   function draw(now) {
     const { w, h } = size;
     const t = reduce ? 0.6 : now * 0.001;
-    // Solar system drawn about 15% larger than the original 820px baseline.
-    const s = (Math.min(w, h) / 820) * 1.15;
+    // Solar system drawn 38% larger than the original 820px baseline (1.15 x 1.2).
+    const s = (Math.min(w, h) / 820) * 1.38;
     const cx = w * 0.5 + (pointer.on ? (pointer.x - w * 0.5) * 0.015 : 0);
     const cy = h * 0.3 + (pointer.on ? (pointer.y - h * 0.3) * 0.012 : 0);
     const reach = 240 * s;
@@ -100,20 +128,24 @@ export function mountHero(canvas) {
       ctx.fill();
     }
 
+    const dt = Math.min(0.1, Math.max(0, (now - lastNow) / 1000));
+    lastNow = now;
     for (const streak of streaks) {
-      if (!reduce) streak.life += streak.speed * 0.016;
-      if (streak.life > 1) {
-        streak.life = 0;
-        streak.x = Math.random();
-        streak.y = Math.random() * 0.7;
-      }
-      const x = (streak.x + streak.life * 0.25) * w;
-      const y = (streak.y + streak.life * 0.18) * h;
-      ctx.strokeStyle = `rgba(255, 236, 214, ${streak.a * (1 - streak.life)})`;
-      ctx.lineWidth = 1;
+      if (!streak.ready) spawnStreak(streak, true);
+      if (!reduce) streak.life += streak.speed * dt;
+      if (streak.life > 1) spawnStreak(streak, false);
+      if (streak.life < 0) continue;
+      const hx = streak.x + streak.dx * streak.dist * streak.life;
+      const hy = streak.y + streak.dy * streak.dist * streak.life;
+      const fade = Math.sin(Math.PI * streak.life);
+      const grad = ctx.createLinearGradient(hx - streak.dx * streak.len, hy - streak.dy * streak.len, hx, hy);
+      grad.addColorStop(0, "rgba(255, 236, 214, 0)");
+      grad.addColorStop(1, "rgba(255, 236, 214, " + streak.a * fade + ")");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = streak.width;
       ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + streak.len, y + streak.len * 0.32);
+      ctx.moveTo(hx - streak.dx * streak.len, hy - streak.dy * streak.len);
+      ctx.lineTo(hx, hy);
       ctx.stroke();
     }
 

@@ -76,12 +76,14 @@ export function mountSky(canvas) {
   const streaks = Array.from({ length: 8 }, () => spawnStreak(next));
 
   function spawnStreak(rand) {
+    // Random start point, random direction, random speed and length, so stars cross from all parts of the sky.
     return {
       x: rand(),
-      y: rand() * 0.8,
-      len: 70 + rand() * 160,
-      speed: 0.00008 + rand() * 0.00018,
-      a: 0.08 + rand() * 0.12,
+      y: rand(),
+      ang: rand() * Math.PI * 2,
+      len: 60 + rand() * 180,
+      speed: 0.00006 + rand() * 0.00022,
+      a: 0.08 + rand() * 0.14,
       life: rand(),
     };
   }
@@ -107,16 +109,19 @@ export function mountSky(canvas) {
           Object.assign(streak, spawnStreak(next));
           streak.life = 0;
         }
-        const x = (streak.x + streak.life * 0.35) * w;
-        const y = (streak.y + streak.life * 0.22) * h;
-        const grad = ctx.createLinearGradient(x, y, x + streak.len, y + streak.len * 0.35);
+        const dx = Math.cos(streak.ang);
+        const dy = Math.sin(streak.ang);
+        const x = streak.x * w + dx * streak.life * 0.35 * w;
+        const y = streak.y * h + dy * streak.life * 0.35 * w;
+        const fade = Math.sin(Math.PI * Math.min(1, Math.max(0, streak.life)));
+        const grad = ctx.createLinearGradient(x - dx * streak.len, y - dy * streak.len, x, y);
         grad.addColorStop(0, "rgba(243, 239, 230, 0)");
-        grad.addColorStop(1, `rgba(255, 236, 214, ${streak.a})`);
+        grad.addColorStop(1, "rgba(255, 236, 214, " + streak.a * fade + ")");
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + streak.len, y + streak.len * 0.35);
+        ctx.moveTo(x - dx * streak.len, y - dy * streak.len);
+        ctx.lineTo(x, y);
         ctx.stroke();
       }
     },
@@ -204,76 +209,6 @@ function spike(ctx, x, y, r, hue) {
   ctx.arc(0, 0, 1.2, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
-}
-
-export function mountNebula(canvas) {
-  const next = rng(17);
-  const puffs = Array.from({ length: 18 }, () => ({
-    x: next() * 0.48,
-    y: 0.15 + next() * 0.7,
-    r: 70 + next() * 180,
-    hue: 200 + next() * 160,
-    a: 0.05 + next() * 0.08,
-  }));
-  const stars = Array.from({ length: 80 }, () => ({
-    x: next(),
-    y: next(),
-    r: next() * 1.3 + 0.2,
-    hue: next() * 360,
-    a: 0.25 + next() * 0.6,
-  }));
-  return watch(canvas, (ctx, { w, h }, now) => {
-    const t = now * 0.001;
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, w, h);
-    for (const puff of puffs) {
-      const x = puff.x * w + Math.sin(t * 0.15 + puff.y * 6) * 12;
-      const y = puff.y * h;
-      const grad = ctx.createRadialGradient(x, y, 0, x, y, puff.r);
-      grad.addColorStop(0, `hsla(${puff.hue}, 80%, 62%, ${puff.a})`);
-      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(x, y, puff.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    const cx = w * 0.28;
-    const cy = h * 0.5;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(t * 0.05);
-    ctx.strokeStyle = "hsla(330, 75%, 68%, 0.55)";
-    ctx.lineWidth = 8;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, Math.min(w, h) * 0.16, Math.min(w, h) * 0.1, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.strokeStyle = "hsla(215, 80%, 70%, 0.7)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i < 140; i++) {
-      const a = i * 0.22;
-      const rad = 8 + i * 0.7;
-      const x = Math.cos(a) * rad;
-      const y = Math.sin(a) * rad * 0.62;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    ctx.restore();
-    for (const star of stars) {
-      ctx.fillStyle = `hsla(${star.hue}, 70%, 76%, ${star.a})`;
-      ctx.beginPath();
-      ctx.arc(star.x * w, star.y * h, star.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    spike(ctx, w * 0.18, h * 0.28, 16, 40);
-    spike(ctx, w * 0.4, h * 0.62, 22, 200);
-    const shade = ctx.createLinearGradient(w * 0.32, 0, w * 0.56, 0);
-    shade.addColorStop(0, "rgba(0, 0, 0, 0)");
-    shade.addColorStop(1, "rgba(0, 0, 0, 0.94)");
-    ctx.fillStyle = shade;
-    ctx.fillRect(0, 0, w, h);
-  });
 }
 
 export function mountFolio(canvas) {
