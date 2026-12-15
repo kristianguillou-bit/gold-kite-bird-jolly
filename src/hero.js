@@ -86,8 +86,8 @@ export function mountHero(canvas) {
     relayout();
   }
 
-  // Solar system scale: 0.69 = half of the previous 1.38 (the 820px baseline stays the same).
-  const SCALE = 0.69;
+  // Solar system scale: 0.966 = 1.4 x the previous 0.69 (the 820px baseline stays the same).
+  const SCALE = 0.966;
   const RING_KS = [0.55, 0.95, 1.35, 1.85, 2.45, 3.15];
   let layoutCy = null;
 
@@ -138,7 +138,7 @@ export function mountHero(canvas) {
   function draw(now) {
     const { w, h } = size;
     const t = reduce ? 0.6 : now * 0.001;
-    // Solar system drawn at 0.69 x the 820px baseline (half of the previous 1.38).
+    // Solar system drawn at 0.966 x the 820px baseline (SCALE above).
     const s = (Math.min(w, h) / 820) * SCALE;
     const cx = w * 0.5 + (pointer.on ? (pointer.x - w * 0.5) * 0.015 : 0);
     const baseCy = layoutCy === null ? h * 0.3 : layoutCy;
