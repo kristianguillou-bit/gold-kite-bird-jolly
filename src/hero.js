@@ -83,6 +83,37 @@ export function mountHero(canvas) {
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     size = { w, h };
+    relayout();
+  }
+
+  // Solar system scale: 0.69 = half of the previous 1.38 (the 820px baseline stays the same).
+  const SCALE = 0.69;
+  const RING_KS = [0.55, 0.95, 1.35, 1.85, 2.45, 3.15];
+  let layoutCy = null;
+
+  // Lay the hero out as one block: orbits, a modest gap, headline, sentence, button,
+  // centred in the space under the nav. The text block is placed with --hero-top.
+  function relayout() {
+    const { w, h } = size;
+    const copy = section ? section.querySelector(".hero-copy") : null;
+    if (!copy) return;
+    const s = (Math.min(w, h) / 820) * SCALE;
+    let ryMax = 0;
+    for (const k of RING_KS) {
+      const rx = 128 * s * k;
+      if (rx > w * 0.5) continue;
+      ryMax = Math.max(ryMax, rx * 0.2);
+    }
+    const navEl = document.getElementById("nav");
+    const navH = navEl ? navEl.getBoundingClientRect().height : 100;
+    const gap = w > 980 ? 40 : 32;
+    const textH = copy.offsetHeight;
+    const groupH = ryMax * 2 + gap + textH;
+    const free = h - navH - groupH;
+    const top = navH + Math.max(12, free * 0.45);
+    layoutCy = top + ryMax;
+    section.dataset.ringBottom = String(Math.round(top + ryMax * 2));
+    section.style.setProperty("--hero-top", Math.round(top + ryMax * 2 + gap) + "px");
   }
 
   function ring(cx, cy, rx, ry, rot, color, width, reach, strength) {
@@ -107,10 +138,11 @@ export function mountHero(canvas) {
   function draw(now) {
     const { w, h } = size;
     const t = reduce ? 0.6 : now * 0.001;
-    // Solar system drawn 38% larger than the original 820px baseline (1.15 x 1.2).
-    const s = (Math.min(w, h) / 820) * 1.38;
+    // Solar system drawn at 0.69 x the 820px baseline (half of the previous 1.38).
+    const s = (Math.min(w, h) / 820) * SCALE;
     const cx = w * 0.5 + (pointer.on ? (pointer.x - w * 0.5) * 0.015 : 0);
-    const cy = h * 0.3 + (pointer.on ? (pointer.y - h * 0.3) * 0.012 : 0);
+    const baseCy = layoutCy === null ? h * 0.3 : layoutCy;
+    const cy = baseCy + (pointer.on ? (pointer.y - baseCy) * 0.012 : 0);
     const reach = 240 * s;
     const strength = 34 * s;
 
@@ -270,6 +302,9 @@ export function mountHero(canvas) {
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
+  const copyEl = section ? section.querySelector(".hero-copy") : null;
+  if (copyEl) resizeObserver.observe(copyEl);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { relayout(); if (reduce) draw(0); });
   section?.addEventListener("pointermove", onPointer);
   section?.addEventListener("pointerleave", onLeave);
 
