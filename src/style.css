@@ -1906,3 +1906,50 @@ main .section-title {
     transform: translateX(-50%) !important;
   }
 }
+
+
+/* ---- Round 7: hero type matches the nav, sits lower; button without orb ---- */
+.hero {
+  padding-top: max(calc(var(--nav) + 4vh), 47vh);
+}
+/* Nav type: Outfit (var(--sans)), weight 400, letter-spacing 0.06em */
+.hero h1.hero-line {
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.hero .statement {
+  max-width: 40rem;
+  color: var(--soft);
+  font-family: var(--sans);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+}
+.hero .hero-actions {
+  margin-top: clamp(48px, 15.5vh, 150px);
+}
+.hero .hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 250px;
+  /* extra left padding balances the trailing letter-spacing so the words sit dead centre */
+  padding: 17px 36px 17px calc(36px + 0.18em);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1;
+}
+@media (max-width: 980px) {
+  .hero .hero-actions {
+    margin-top: clamp(48px, 14vh, 130px);
+  }
+  .hero h1.hero-line {
+    font-size: clamp(1.15rem, 5.2vw, 1.6rem);
+    letter-spacing: 0.06em;
+  }
+  .hero .statement {
+    font-size: 1.02rem;
+  }
+}
