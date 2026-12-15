@@ -17,7 +17,7 @@ export default defineConfig({
         "work/infinity-gardens": resolve(root, "work/infinity-gardens.html"),
         "work/the-join": resolve(root, "work/the-join.html"),
         "work/the-week": resolve(root, "work/the-week.html"),
-        "projects/bookkeeping-to-bookkeeping": resolve(root, "projects/bookkeeping-to-bookkeeping.html"),
+        "projects/bookkeeping-to-accounts": resolve(root, "projects/bookkeeping-to-accounts.html"),
         "projects/timesheets-to-payroll": resolve(root, "projects/timesheets-to-payroll.html"),
         "projects/personal-administration": resolve(root, "projects/personal-administration.html"),
         "projects/ancestry": resolve(root, "projects/ancestry.html"),
