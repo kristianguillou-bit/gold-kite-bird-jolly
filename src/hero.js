@@ -79,7 +79,8 @@ export function mountHero(canvas) {
   function draw(now) {
     const { w, h } = size;
     const t = reduce ? 0.6 : now * 0.001;
-    const s = Math.min(w, h) / 820;
+    // Solar system drawn about 15% larger than the original 820px baseline.
+    const s = (Math.min(w, h) / 820) * 1.15;
     const cx = w * 0.5 + (pointer.on ? (pointer.x - w * 0.5) * 0.015 : 0);
     const cy = h * 0.3 + (pointer.on ? (pointer.y - h * 0.3) * 0.012 : 0);
     const reach = 240 * s;
@@ -128,6 +129,8 @@ export function mountHero(canvas) {
     const paint = (alphaScale, bendReach, bendStrength) => {
       for (const ringSpec of rings) {
         const rx = 128 * s * ringSpec.k;
+        // On narrow screens, leave out the faint outer rings that would be cut off by the edge.
+        if (rx > w * 0.5) continue;
         const ry = rx * 0.2;
         const color = ringSpec.copper
           ? `${COPPER} ${ringSpec.alpha * alphaScale})`
