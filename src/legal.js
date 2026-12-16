@@ -23,3 +23,6 @@ window.addEventListener(
   },
   { passive: true },
 );
+
+const savings = document.querySelector("[data-savings]");
+if (savings) import("./savings.js").then((m) => m.mountSavings(savings));

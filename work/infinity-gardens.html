@@ -32,7 +32,6 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/#groupe">About</a>
-        <a href="/#services">Expertise</a>
         <div class="nav-drop" data-nav-drop>
           <button class="nav-drop-btn" type="button" id="projects-btn" aria-expanded="false" aria-controls="projects-menu" aria-haspopup="true" data-target="#portfolio">Projects <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
           <div class="nav-menu" id="projects-menu" hidden>
@@ -58,6 +57,80 @@
         <a class="back-link" href="/#portfolio">&larr; Projects</a>
         <img class="case-logo" src="/work/infinity-gardens-logo.svg" alt="Infinity Gardens logo" width="288" height="162" />
         <h1>Infinity Gardens</h1>
+        <section class="savings" id="savings" aria-labelledby="savings-title" data-savings>
+          <div class="savings-head">
+            <p class="savings-label">Estimated annual saving</p>
+            <h2 id="savings-title">What an administrator costs each year.</h2>
+            <p class="savings-intro">
+              An estimate of what one administrator would cost Infinity Gardens
+              each year in wages and employer costs, using Guernsey 2026 rates.
+              It is the estimated cost of the administrator role the assistants
+              replace, not a measured saving. Adjust the figures to suit.
+            </p>
+          </div>
+          <div class="savings-grid">
+            <form class="savings-controls" aria-label="Savings calculator inputs">
+              <div class="savings-field">
+                <label for="sv-hours">Hours a week</label>
+                <output for="sv-hours" data-out="hours">20</output>
+                <input type="range" id="sv-hours" name="hours" min="1" max="40" step="1" value="20" />
+              </div>
+              <div class="savings-field">
+                <label for="sv-rate">Hourly rate (£)</label>
+                <output for="sv-rate" data-out="rate">£20.00</output>
+                <input type="range" id="sv-rate" name="rate" min="10" max="40" step="0.5" value="20" />
+              </div>
+              <div class="savings-field">
+                <label for="sv-admins">Administrators</label>
+                <output for="sv-admins" data-out="admins">1</output>
+                <input type="range" id="sv-admins" name="admins" min="1" max="5" step="1" value="1" />
+              </div>
+              <fieldset class="savings-toggles">
+                <legend>Include employer costs</legend>
+                <label class="savings-toggle"><input type="checkbox" name="ss" checked /><span class="savings-switch" aria-hidden="true"></span><span>Employer social security <em>7.1%</em></span></label>
+                <label class="savings-toggle"><input type="checkbox" name="pension" checked /><span class="savings-switch" aria-hidden="true"></span><span>Secondary pension, employer minimum <em>1%</em></span></label>
+                <label class="savings-toggle"><input type="checkbox" name="other" /><span class="savings-switch" aria-hidden="true"></span><span>Other costs, your own estimate</span></label>
+              </fieldset>
+              <div class="savings-field savings-other" data-other-field hidden>
+                <label for="sv-other">Other costs per administrator, per year (£)</label>
+                <input type="number" id="sv-other" name="otherAmount" min="0" step="50" value="0" inputmode="decimal" />
+                <p class="savings-hint">For example recruitment, equipment or software. Enter your own figure; none is assumed.</p>
+              </div>
+            </form>
+            <div class="savings-result">
+              <p class="savings-total-label">Estimated cost per year</p>
+              <p class="savings-total" data-total aria-live="polite">£22,484.80</p>
+              <div class="savings-bar" data-bar aria-hidden="true">
+                <span class="seg seg-wage" data-seg="wage"></span>
+                <span class="seg seg-ss" data-seg="ss"></span>
+                <span class="seg seg-pension" data-seg="pension"></span>
+                <span class="seg seg-other" data-seg="other"></span>
+              </div>
+              <dl class="savings-breakdown">
+                <div data-row="wage"><dt><i class="dot dot-wage" aria-hidden="true"></i>Wages <span data-note="wage">20h × £20.00 × 52 weeks</span></dt><dd data-val="wage">£20,800.00</dd></div>
+                <div data-row="ss"><dt><i class="dot dot-ss" aria-hidden="true"></i>Employer social security <span data-note="ss">7.1% of wages</span></dt><dd data-val="ss">£1,476.80</dd></div>
+                <div data-row="pension"><dt><i class="dot dot-pension" aria-hidden="true"></i>Secondary pension <span data-note="pension">1% of wages</span></dt><dd data-val="pension">£208.00</dd></div>
+                <div data-row="other" hidden><dt><i class="dot dot-other" aria-hidden="true"></i>Other costs <span data-note="other">your estimate</span></dt><dd data-val="other">£0.00</dd></div>
+                <div class="savings-sum"><dt>Total per year</dt><dd data-val="total">£22,484.80</dd></div>
+              </dl>
+              <p class="savings-month">About <span data-month>£1,873.73</span> a month.</p>
+            </div>
+          </div>
+          <div class="savings-notes">
+            <p><strong>Holiday pay.</strong> Guernsey has no statutory minimum paid holiday; any entitlement is set by the contract. Where holiday is paid, it is already included in the 52 paid weeks above, so it is not added again.</p>
+            <p><strong>Employer's liability insurance</strong> is compulsory for Guernsey employers, but it is a policy for the business as a whole, usually priced on the total payroll, so there is no standard cost per administrator and none is included. Recruitment or equipment costs are only included if you add your own estimate.</p>
+            <p class="savings-sources"><strong>Rates used (2026):</strong>
+              employer Class 1 social security 7.1% of gross earnings, up to the upper earnings limit of £16,380 a month
+              (<a href="https://www.gov.gg/CHttpHandler.ashx?id=195732&amp;p=0" rel="noopener">States of Guernsey Revenue Service, GSCCA Circular 25, November 2025</a>);
+              Secondary Pensions minimum employer contribution 1% in 2026, rising to 2% in 2027
+              (<a href="https://www.gov.gg/article/196678/How-much-do-we-need-to-pay" rel="noopener">gov.gg, How much do we need to pay?</a>);
+              holiday entitlement
+              (<a href="https://eeos.gg/advice/holiday-sickness-and-leave/holidays-and-holiday-pay" rel="noopener">EEOS, Holidays and holiday pay</a>);
+              employer's liability insurance
+              (<a href="https://www.gov.gg/CHttpHandler.ashx?id=104276&amp;p=0" rel="noopener">Guernsey HSE guide to the Employer's Liability (Compulsory Insurance) Law</a>).
+            </p>
+          </div>
+        </section>
         <div class="case-body">
           <p>
             Infinity Gardens is a garden and grounds maintenance business in
